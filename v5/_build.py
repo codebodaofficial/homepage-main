@@ -115,6 +115,35 @@ REGISTRY = [
 ]
 
 
+PROCESS = [
+ ('업무 듣기', '지금 쓰는 엑셀, 칠판, 메신저를 직접 보고 시스템에 맡길 일과 사람이 할 일을 나눕니다.'),
+ ('범위와 비용 확정', '기능별 검수표로 만들 것을 정하고, 그 범위로 비용과 일정을 확정합니다.'),
+ ('개발과 중간 확인', '만든 기능은 중간중간 직접 써 보시게 하고, 진행 상황은 매주 보고드립니다.'),
+ ('인계와 유지보수', '사용 안내서와 함께 고객 명의 계정으로 넘겨드리고, 멈추는 일까지 챙깁니다.'),
+]
+
+
+def menu():
+    """헤더 하위 메뉴와 푸터 사이트맵이 함께 쓰는 메뉴 구조 (경로는 사이트 루트 기준)."""
+    return [
+        ('services', '서비스', 'services.html', [(n, f'services.html#svc-{i + 1}') for i, (n, *_) in enumerate(SERVICES)] + [('진행 방식', 'services.html#process')]),
+        ('work', '납품 사례', 'work/', [(f'{c["ind"]} · {c["short"]}', f'work/{c["slug"]}.html') for c in CASES]),
+        ('company', '회사', 'company.html', [('회사 소개', 'company.html#about'), ('일하는 원칙', 'company.html#principles'), ('회사 정보', 'company.html#info')]),
+    ]
+
+
+def sub_head(p, sec, title, desc, tabs=()):
+    """서브페이지 공통 타이틀 밴드: 경로 + 제목 + 설명 + (같은 메뉴 안) 탭."""
+    crumb = f'<a href="{p}index.html">홈</a><span aria-hidden="true">›</span>' + (f'<a href="{p}{sec[1]}">{sec[0]}</a>' if sec[0] != title else f'<span>{title}</span>')
+    lnb = ''.join(f'<a href="{href}">{name}</a>' for name, href in tabs)
+    lnb = f'<nav class="lnb" aria-label="{title} 하위 메뉴"><div class="wrap lnb-in">{lnb}</div></nav>' if tabs else ''
+    return f'''<section class="sub-head"><div class="wrap">
+  <p class="crumb">{crumb}</p>
+  <h1>{title}</h1>
+  <p class="sub-desc">{desc}</p>
+</div>{lnb}</section>'''
+
+
 def row(v, fmt):
     """값이 정해진 항목만 출력. 미확정(None)은 공개 페이지에서 줄째 숨긴다."""
     return fmt.format(escape(v)) if v else ''
@@ -125,8 +154,12 @@ def page(path, title, body, desc, active=''):
     p = '../' * depth
     cur = ' aria-current="page"'
     nav = ''.join(
-        f'<a href="{p}{href}"{cur if key == active else ""}>{name}</a>'
-        for key, name, href in [('services', '서비스', 'services.html'), ('work', '사례', 'work/'), ('company', '회사 소개', 'company.html')])
+        f'<div class="nav-item"><a class="nav-top" href="{p}{href}"{cur if key == active else ""}>{name}</a>'
+        f'<div class="nav-sub">{"".join(f'<a href="{p}{h}">{n}</a>' for n, h in subs)}</div></div>'
+        for key, name, href, subs in menu())
+    sitemap = ''.join(
+        f'<div><a class="foot-h" href="{p}{href}">{name}</a>{"".join(f'<a href="{p}{h}">{n}</a>' for n, h in subs)}</div>'
+        for _, name, href, subs in menu())
     html = f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -158,11 +191,9 @@ def page(path, title, body, desc, active=''):
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-mast">
-      <p class="foot-word">CODEBODA</p>
-      <p class="foot-tag">반복되는 업무를, 우리 회사에 맞는 시스템으로.</p>
-    </div>
     <div class="foot-grid">
+      <div class="foot-co">
+      <p class="foot-word">CODEBODA</p>
       <dl class="foot-info">
         <div><dt>상호</dt><dd>코드보다</dd></div>
         {row(TBD_CEO, '<div><dt>대표</dt><dd>{}</dd></div>')}
@@ -170,9 +201,8 @@ def page(path, title, body, desc, active=''):
         {row(TBD_ADDR, '<div><dt>주소</dt><dd>{}</dd></div>')}
         <div><dt>이메일</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
       </dl>
-      <nav class="foot-links" aria-label="하단">
-        <a href="{p}services.html">서비스</a><a href="{p}work/">사례</a><a href="{p}company.html">회사 소개</a><a href="{p}contact.html">문의</a>
-      </nav>
+      </div>
+      <nav class="foot-map" aria-label="사이트맵">{sitemap}<div><a class="foot-h" href="{p}contact.html">문의</a><a href="{p}contact.html">프로젝트 문의</a><a href="{KAKAO}" target="_blank" rel="noopener">카카오톡 상담</a></div></nav>
     </div>
     <p class="foot-copy">© 2026 CODEBODA</p>
   </div>
@@ -208,7 +238,10 @@ def cta_band(p):
 
 def build():
     # 홈
-    cards = ''.join(case_card(c, '') for c in CASES if c['slug'] in ('erp', 'ins', 'meat'))
+    crows = ''.join(
+        f'<li><a class="crow" href="work/{c["slug"]}.html"><span class="crow-ind">{c["ind"]}</span><span class="crow-client">{c["client"]}</span>'
+        f'<b class="crow-title">{c["title"]}</b><span class="crow-stack">{" · ".join(c["stack"][:3])}</span></a></li>' for c in CASES)
+    proc = ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in PROCESS)
     svc = ''.join(f'<li><h3>{n}</h3><p>{d}</p></li>' for n, d, _, _ in SERVICES)
     reg = ''.join(f'<li><span>{a}</span><b>{b}</b><a href="{u}" target="_blank" rel="noopener">{c}</a></li>' for a, b, c, u in REGISTRY)
     page('index.html', 'CODEBODA — 업무 시스템 개발', f'''
@@ -234,20 +267,27 @@ def build():
     <div class="intro-side"><p>기획과 개발, 인계와 유지보수까지 직접 맡습니다. 운영 서버와 데이터는 처음부터 고객 명의 계정에 둡니다. 우리가 없어도 시스템은 고객의 것입니다.</p><a class="tlink" href="company.html">회사 소개</a></div>
   </div>
 </section>
+<section class="sec sec-tint">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">일하는 순서</p><h2>듣고, 정하고, 만들고, 넘깁니다</h2></div><a class="tlink" href="services.html#process">진행 방식 자세히</a></div>
+    <ol class="proc">{proc}</ol>
+  </div>
+</section>
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head"><h2>사업 영역</h2><a class="tlink" href="services.html">서비스 자세히</a></div>
-    <ul class="svc-list">{svc}</ul>
+    <div class="sec-head"><div><p class="eyebrow">납품 사례</p><h2>업종마다, 그 회사 방식대로</h2></div><a class="tlink" href="work/">사례 {len(CASES)}건 전체 보기</a></div>
+    <ul class="crows">{crows}</ul>
   </div>
 </section>
 <section class="sec sec-tint">
   <div class="wrap">
-    <div class="sec-head"><h2>납품 사례</h2><a class="tlink" href="work/">사례 {len(CASES)}건 전체 보기</a></div>
-    <div class="cgrid">{cards}</div>
+    <div class="sec-head"><div><p class="eyebrow">사업 영역</p><h2>이런 일을 만듭니다</h2></div><a class="tlink" href="services.html">서비스 자세히</a></div>
+    <ul class="svc-list">{svc}</ul>
   </div>
 </section>
 <section class="sec">
   <div class="wrap reg">
+    <p class="eyebrow">등록 사항</p>
     <h2>확인할 수 있는 정보</h2>
     <p class="reg-note">코드보다의 등록 사항은 각 기관 사이트에서 직접 조회할 수 있습니다.</p>
     <ul class="reg-list">{reg}</ul>
@@ -257,19 +297,20 @@ def build():
 
     # 서비스
     rows = ''
-    for n, d, items, slug in SERVICES:
+    for k, (n, d, items, slug) in enumerate(SERVICES, 1):
         c = next(x for x in CASES if x['slug'] == slug)
         li = ''.join(f'<li>{i}</li>' for i in items)
-        rows += f'''<article class="srow">
+        rows += f'''<article class="srow" id="svc-{k}">
   <div><h2>{n}</h2><p>{d}</p></div>
   <ul class="srow-items">{li}</ul>
   <a class="srow-case" href="work/{slug}.html"><span>관련 사례 · {c["ind"]}</span>{c["title"]}</a>
 </article>'''
-    steps = ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in PRINCIPLES[:2]) + '<li><h3>인계와 유지보수</h3><p>사용 안내서와 함께 넘겨드리고, 실제로 쓰면서 생기는 문제까지 챙깁니다.</p></li>'
+    steps = ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in PROCESS)
+    svc_tabs = [(n, f'#svc-{i + 1}') for i, (n, *_) in enumerate(SERVICES)] + [('진행 방식', '#process')]
     page('services.html', '서비스 — CODEBODA', f'''
-<section class="phead"><div class="wrap"><h1>서비스</h1><p>업무 하나를 정해 시스템으로 바꾸는 일을 합니다. 작은 자동화 프로그램부터 여러 사람이 함께 쓰는 웹 시스템까지 만듭니다.</p></div></section>
+{sub_head('', ('서비스', 'services.html'), '서비스', '업무 하나를 정해 시스템으로 바꾸는 일을 합니다. 작은 자동화 프로그램부터 여러 사람이 함께 쓰는 웹 시스템까지 만듭니다.', svc_tabs)}
 <section class="sec"><div class="wrap">{rows}</div></section>
-<section class="sec sec-tint"><div class="wrap"><div class="sec-head"><h2>진행 방식</h2></div><ol class="proc">{steps}</ol></div></section>
+<section class="sec sec-tint" id="process"><div class="wrap"><div class="sec-head"><h2>진행 방식</h2></div><ol class="proc">{steps}</ol></div></section>
 {cta_band('')}''', '맞춤 업무 시스템, 문의·알림 자동화, 반복 업무 자동화, AI 업무 도구 개발.', 'services')
 
     # 사례 목록
@@ -277,7 +318,7 @@ def build():
     filt = '<button type="button" class="chipf" aria-pressed="true" data-f="all">전체</button>' + ''.join(
         f'<button type="button" class="chipf" aria-pressed="false" data-f="{c["slug"]}">{c["ind"]}</button>' for c in CASES)
     page('work/index.html', '납품 사례 — CODEBODA', f'''
-<section class="phead"><div class="wrap"><h1>납품 사례</h1><p>{len(CASES)}개 업종, {len(CASES)}개 시스템. 고객사 이름은 계약상 밝히지 않고, 업종과 만든 방식은 그대로 공개합니다.</p></div></section>
+{sub_head('../', ('납품 사례', 'work/'), '납품 사례', f'{len(CASES)}개 업종, {len(CASES)}개 시스템. 고객사 이름은 계약상 밝히지 않고, 업종과 만든 방식은 그대로 공개합니다.')}
 <section class="sec"><div class="wrap">
   <div class="filters" role="group" aria-label="업종 필터">{filt}</div>
   <div class="cgrid cgrid-all" id="cgrid">{allcards}<a class="ccard ccard-ask" href="../contact.html"><h3>우리 업무도 시스템이 될까요?</h3><p>지금 손으로 하는 일을 적어 보내 주시면, 시스템으로 바꿀 수 있는지부터 답해 드립니다.</p><p class="ccard-more">문의하기</p></a></div>
@@ -299,7 +340,7 @@ def build():
 <article>
 <section class="chead" style="--h:{c["hue"]}">
   <div class="wrap">
-    <p class="crumb"><a href="./">납품 사례</a> / {c["ind"]}</p>
+    <p class="crumb"><a href="../index.html">홈</a><span aria-hidden="true">›</span><a href="./">납품 사례</a><span aria-hidden="true">›</span><span>{c["ind"]}</span></p>
     <h1>{c["title"]}</h1>
     <dl class="cmeta">
       <div><dt>업종</dt><dd>{c["client"]}</dd></div>
@@ -333,16 +374,16 @@ def build():
     pr = ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in PRINCIPLES)
     regrows = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td><a href="{u}" target="_blank" rel="noopener">{c}</a></td></tr>' for a, b, c, u in REGISTRY)
     page('company.html', '회사 소개 — CODEBODA', f'''
-<section class="phead"><div class="wrap"><h1>회사 소개</h1><p>코드보다는 반복되는 업무를 그 회사에 맞는 시스템으로 바꾸는 소프트웨어 개발사입니다.</p></div></section>
-<section class="sec"><div class="wrap intro-in">
+{sub_head('', ('회사', 'company.html'), '회사 소개', '코드보다는 반복되는 업무를 그 회사에 맞는 시스템으로 바꾸는 소프트웨어 개발사입니다.', [('회사 소개', '#about'), ('일하는 원칙', '#principles'), ('회사 정보', '#info')])}
+<section class="sec" id="about"><div class="wrap intro-in">
   <p class="intro-lead">기성 솔루션에 업무를 맞추는 대신, 지금 일하는 방식에 맞춰 필요한 만큼만 만듭니다.</p>
   <div class="intro-side"><p>제조 공장의 생산 일정, 보험 상담 문의 배정, 고깃집의 도매가 비교처럼 업종도 규모도 다른 일을 맡아 왔습니다. 공통점은 하나입니다. 사람이 매일 손으로 하던 일을, 사람이 확인만 하면 되는 일로 바꾸는 것입니다.</p></div>
 </div></section>
-<section class="sec sec-tint"><div class="wrap">
+<section class="sec sec-tint" id="principles"><div class="wrap">
   <div class="sec-head"><h2>일하는 원칙</h2></div>
   <ul class="principles">{pr}</ul>
 </div></section>
-<section class="sec"><div class="wrap">
+<section class="sec" id="info"><div class="wrap">
   <div class="sec-head"><h2>회사 정보</h2></div>
   <table class="info"><!-- ui-craft-detect-ignore -->
     <tbody>
@@ -359,7 +400,7 @@ def build():
 
     # 문의
     page('contact.html', '문의 — CODEBODA', f'''
-<section class="phead"><div class="wrap"><h1>문의</h1><p>어떤 업무를 바꾸고 싶은지만 적어 주셔도 됩니다. 초기 상담은 무료이고, 평일 기준 24시간 안에 회신드립니다.</p></div></section>
+{sub_head('', ('문의', 'contact.html'), '문의', '어떤 업무를 바꾸고 싶은지만 적어 주셔도 됩니다. 초기 상담은 무료이고, 평일 기준 24시간 안에 회신드립니다.')}
 <section class="sec"><div class="wrap contact">
   <div class="ways">
     <a class="way" href="{KAKAO}" target="_blank" rel="noopener" data-ev="kakao_chat_contact"><span>카카오톡 채널</span><b>코드보다 상담하기</b></a>
