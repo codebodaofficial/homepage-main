@@ -29,6 +29,7 @@ CASES = [
    ('예약 작업 자동화', 'DB 예약 작업(pg_cron)이 정해진 시각에 공정 상태를 바꾸고, 앞으로 두 달치 예약 달력을 자동으로 엽니다.'),
   ]),
  dict(slug='ins', ind='보험', client='보험 상담 플랫폼', form='웹 대시보드 · 자동화', hue=250,
+  shots=[('ins-inquiries.jpg', '문의 통합 조회 · 채널·상태·담당별로 걸러 보고 엑셀로 내려받습니다'), ('ins-rules.jpg', '자동 배정 규칙 · 항목별 가중치를 관리자가 직접 조정합니다')],
   title='하루 100건의 문의, 분류부터 설계사 배정까지',
   short='문의 분류와 설계사 배정',
   lead='전화, 문자, 카카오톡으로 대표 한 사람에게 몰리던 문의를 유형별로 자동 분류하고, 규칙에 따라 설계사에게 배정합니다. 설계사와 고객 모두에게 알림톡이 가고, 진행 상황은 대시보드에서 봅니다.',
@@ -43,6 +44,7 @@ CASES = [
    ('양방향 알림톡', '배정되는 순간 설계사와 고객 모두에게 알림톡을 보냅니다. 고정 IP 중계 서버를 거쳐 발송하고, 성공·실패를 모두 기록합니다.'),
   ]),
  dict(slug='ad', ind='광고', client='중소기업 광고팀', form='웹 앱', hue=20,
+  shots=[('ad-cuts.jpg', '컷 이미지 단계 · 컷마다 이미지를 만들고, 한 컷만 골라 다시 만들 수 있습니다'), ('ad-video.jpg', '컷 영상 단계 · 이미지를 영상으로 바꾸고 컷별로 검수합니다'), ('ad-subtitle.jpg', '자막 단계 · 나레이션 타이밍으로 자막 파일을 만들고 직접 고칩니다')],
   title='브리핑 한 장으로 컷 단위 광고 소재까지',
   short='광고 영상 소재 제작',
   lead='제품 정보와 타깃을 입력하면 스크립트, 컷 이미지, 컷 영상, 나레이션과 자막이 차례로 만들어집니다. 단계마다 담당자가 확인하고 고칠 수 있게 설계해 결과물 품질은 팀이 직접 관리합니다.',
@@ -180,8 +182,12 @@ def page(path, title, body, desc, active=''):
 
 
 def case_card(c, p):
+    if c.get('shots'):
+        plate = f'<div class="ccard-plate ccard-shot"><img src="{p}img/{c["shots"][0][0]}" alt="{c["ind"]} 사례 실제 화면" loading="lazy"><span class="ccard-tag">{c["ind"]} · 실제 화면</span></div>'
+    else:
+        plate = f'<div class="ccard-plate"><span class="ccard-ind">{c["ind"]}</span><span class="ccard-form">{c["form"]}</span></div>'
     return f'''<a class="ccard" href="{p}work/{c["slug"]}.html" style="--h:{c["hue"]}">
-  <div class="ccard-plate"><span class="ccard-ind">{c["ind"]}</span><span class="ccard-form">{c["form"]}</span></div>
+  {plate}
   <div class="ccard-body"><p class="ccard-client">{c["client"]}</p><h3>{c["title"]}</h3><p class="ccard-more">사례 보기</p></div>
 </a>'''
 
@@ -207,10 +213,19 @@ def build():
     <p class="marquee-meta"><span>코드보다</span><span>업무 시스템 · 자동화 개발</span></p>
   </div>
 </section>
+<section class="proof">
+  <div class="wrap">
+    <div class="proof-grid">
+      <figure><img src="img/ins-inquiries.jpg" alt="보험 상담 문의 통합 조회 화면"><figcaption>보험 · 문의 통합 조회</figcaption></figure>
+      <figure><img src="img/ad-cuts.jpg" alt="광고 소재 제작 도구의 컷 이미지 화면"><figcaption>광고 · 컷 이미지 제작</figcaption></figure>
+    </div>
+    <p class="proof-note">납품한 시스템의 실제 화면입니다. 시연용 데이터로 찍었고 고객사 로고는 가렸습니다.</p>
+  </div>
+</section>
 <section class="intro">
   <div class="wrap intro-in">
     <p class="intro-lead">코드보다는 중소기업과 소상공인의 반복 업무를, 그 회사가 일하는 방식 그대로 맞춤 시스템으로 바꾸는 소프트웨어 개발사입니다.</p>
-    <div class="intro-side"><p>칠판 달력, 엑셀 장부, 하루 종일 울리는 문의. 지금 쓰는 방식을 먼저 듣고, 바꿀 부분만 정확히 만듭니다. 기획과 개발, 인계와 유지보수까지 한 팀이 맡습니다.</p><a class="tlink" href="company.html">회사 소개</a></div>
+    <div class="intro-side"><p>칠판 달력, 엑셀 장부, 하루 종일 울리는 문의. 지금 쓰는 방식을 먼저 듣고, 바꿀 부분만 정확히 만듭니다. 기획과 개발, 인계와 유지보수까지 직접 맡습니다.</p><a class="tlink" href="company.html">회사 소개</a></div>
   </div>
 </section>
 <section class="sec">
@@ -267,6 +282,9 @@ def build():
     for i, c in enumerate(CASES):
         nxt = CASES[(i + 1) % len(CASES)]
         facts = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in c['facts'])
+        shots = ''.join(f'<figure class="shot"><img src="../img/{f}" alt="{escape(cap)}" loading="lazy"><figcaption>{cap}</figcaption></figure>' for f, cap in c.get('shots', []))
+        if shots:
+            shots = '<h2 class="shots-h">납품한 시스템의 실제 화면</h2><p class="shots-note">고객 데이터가 아닌 시연용 데이터로 찍었고, 고객사를 알 수 있는 로고와 일부 이름은 가렸습니다.</p>' + shots
         tech = ''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a, b in c['tech'])
         stack = ''.join(f'<li>{s}</li>' for s in c['stack'])
         page(f'work/{c["slug"]}.html', f'{c["ind"]} 사례 · {c["short"]} — CODEBODA', f'''
@@ -289,10 +307,7 @@ def build():
     <div><h2>이후</h2><p>{c["after"]}</p></div>
   </div>
   <ul class="cfacts">{facts}</ul>
-  <figure class="shot">
-    <div class="shot-slot">실제 화면 캡처 자리 · 시연용 데이터로 촬영 예정</div>
-    <figcaption>고객 데이터가 아닌 시연용 데이터로 찍은 실제 화면을 넣습니다.</figcaption>
-  </figure>
+  {shots}
 </div></section>
 <section class="sec sec-tint"><div class="wrap">
   <div class="sec-head"><h2>구현 방식</h2></div>
