@@ -2,57 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-54NRHB4RRF">
-// ── GA4 Section View Tracking ──
-var sectionIds=['pain','services','cases','process','team','contact'];
-var sectionTracked={};
-var secObs=new IntersectionObserver(function(entries){
-  entries.forEach(function(e){
-    if(e.isIntersecting && !sectionTracked[e.target.id]){
-      sectionTracked[e.target.id]=true;
-      var name=e.target.id;
-      if(e.target.classList.contains('pain'))name='pain';
-      if(e.target.classList.contains('team'))name='team';
-      gtag('event','section_view_'+name);
-    }
-  });
-},{threshold:0.2});
-// sections with id
-document.querySelectorAll('section[id]').forEach(function(s){secObs.observe(s);});
-// sections without id (pain, team) — use class
-document.querySelectorAll('section.pain,section.team').forEach(function(s){
-  if(!s.id)s.id=s.classList.contains('pain')?'pain':'team';
-  secObs.observe(s);
-});
-</script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-54NRHB4RRF");
-// ── GA4 Section View Tracking ──
-var sectionIds=['pain','services','cases','process','team','contact'];
-var sectionTracked={};
-var secObs=new IntersectionObserver(function(entries){
-  entries.forEach(function(e){
-    if(e.isIntersecting && !sectionTracked[e.target.id]){
-      sectionTracked[e.target.id]=true;
-      var name=e.target.id;
-      if(e.target.classList.contains('pain'))name='pain';
-      if(e.target.classList.contains('team'))name='team';
-      gtag('event','section_view_'+name);
-    }
-  });
-},{threshold:0.2});
-// sections with id
-document.querySelectorAll('section[id]').forEach(function(s){secObs.observe(s);});
-// sections without id (pain, team) — use class
-document.querySelectorAll('section.pain,section.team').forEach(function(s){
-  if(!s.id)s.id=s.classList.contains('pain')?'pain':'team';
-  secObs.observe(s);
-});
-</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-54NRHB4RRF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-54NRHB4RRF");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="반복되는 업무를 자동화하고, 시스템으로 만듭니다. 기획부터 개발, 운영까지 한 팀이 책임지는 맞춤 개발 파트너.">
+<meta name="description" content="엑셀과 수작업으로 돌리던 업무를 우리 회사에 맞는 시스템으로 만듭니다. 제조 ERP, 문의 자동화, 가격 비교, 매물 점검까지. 기획부터 운영까지 한 팀이 책임집니다.">
 <meta property="og:title" content="CODEBODA — 업무 자동화 &amp; 시스템 개발">
-<meta property="og:description" content="반복되는 업무를 자동화하고, 시스템으로 만듭니다. 기획부터 개발, 운영까지.">
+<meta property="og:description" content="반복되는 업무를 시스템으로 바꿉니다. 제조 ERP, 문의 자동화, 가격 비교, 매물 점검 사례.">
 <meta property="og:image" content="https://codeboda.com/og-image.png">
 <meta property="og:url" content="https://codeboda.com">
 <meta property="og:type" content="website">
@@ -60,658 +15,530 @@ document.querySelectorAll('section.pain,section.team').forEach(function(s){
 <link rel="icon" type="image/png" href="/favicon.png">
 <title>CODEBODA — 업무 자동화 & 시스템 개발</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
-// ── GA4 Section View Tracking ──
-var sectionIds=['pain','services','cases','process','team','contact'];
-var sectionTracked={};
-var secObs=new IntersectionObserver(function(entries){
-  entries.forEach(function(e){
-    if(e.isIntersecting && !sectionTracked[e.target.id]){
-      sectionTracked[e.target.id]=true;
-      var name=e.target.id;
-      if(e.target.classList.contains('pain'))name='pain';
-      if(e.target.classList.contains('team'))name='team';
-      gtag('event','section_view_'+name);
-    }
-  });
-},{threshold:0.2});
-// sections with id
-document.querySelectorAll('section[id]').forEach(function(s){secObs.observe(s);});
-// sections without id (pain, team) — use class
-document.querySelectorAll('section.pain,section.team').forEach(function(s){
-  if(!s.id)s.id=s.classList.contains('pain')?'pain':'team';
-  secObs.observe(s);
-});
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
-  :root{--bg:#faf9f6;--surface:#fff;--ch:#1a1a1a;--mid:#7a7a7a;--light:#aaa;--border:#dedbd6;--bl:#eae8e4;--warm:#f5f3f0;--kakao:#FAE100;--kt:#3C1E1E;}
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;scroll-padding-top:64px;}
-  body{font-family:'Pretendard Variable','Pretendard',-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--ch);-webkit-font-smoothing:antialiased;}
-  ::selection{background:var(--ch);color:#fff;}
-  img{display:block;max-width:100%;}
+/* Hallmark · macrostructure: Split Studio · tone: utilitarian-warm · anchor hue: kakao-yellow 100
+ * genre: editorial · theme: custom (vibe: "cream ledger, charcoal ink, one yellow button")
+ * paper oklch(98.3% 0.004 90) · accent oklch(90.5% 0.19 100) · Pretendard Variable only
+ * nav: N9 edge-aligned · footer: Ft5 statement · enrichment: Tier-A CSS case figures (no chrome)
+ * axes: light / grotesk-sans / warm
+ */
+:root{
+  --color-paper:oklch(98.3% 0.004 90);
+  --color-paper-2:oklch(96% 0.006 85);
+  --color-surface:oklch(100% 0 0);
+  --color-ink:oklch(21.8% 0 0);
+  --color-ink-2:oklch(45% 0.004 80);
+  --color-ink-3:oklch(60% 0.004 80);
+  --color-rule:oklch(88.5% 0.007 80);
+  --color-rule-2:oklch(93% 0.005 80);
+  --color-night:oklch(19% 0.004 80);
+  --color-night-2:oklch(26% 0.004 80);
+  --color-night-rule:oklch(34% 0.004 80);
+  --color-night-ink:oklch(96% 0.004 90);
+  --color-night-ink-2:oklch(74% 0.004 80);
+  --color-accent:oklch(90.5% 0.19 100);
+  --color-accent-hover:oklch(86% 0.18 98);
+  --color-accent-ink:oklch(26% 0.04 20);
+  --color-accent-soft:oklch(95% 0.09 100);
+  --color-ok:oklch(52% 0.12 150);
+  --color-ok-soft:oklch(94% 0.05 150);
+  --color-warn-soft:oklch(94% 0.08 95);
+  --color-off-soft:oklch(93% 0.003 80);
+  --color-err:oklch(52% 0.17 28);
+  --color-focus:oklch(50% 0.16 255);
 
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
-  .reveal.visible{opacity:1;transform:translateY(0);}
+  --font-body:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 
-  /* ── NAV ── */
-  .nw{position:sticky;top:0;z-index:100;background:rgba(250,249,246,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--bl);}
-  .n{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:16px 40px;}
-  .nl{font-size:0.8rem;font-weight:800;letter-spacing:3.5px;color:var(--ch);text-decoration:none;}
-  .nls{display:flex;gap:28px;align-items:center;font-size:0.85rem;color:var(--mid);}
-  .nls a{text-decoration:none;color:inherit;transition:color 0.15s;position:relative;padding-bottom:0;display:inline-flex;align-items:center;}
-  .nls a.active{color:var(--ch);}
-  .nls a.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--ch);border-radius:1px;}
-  .nls a:hover{color:var(--ch);}
-  .nc{background:var(--ch);color:#fff!important;border-radius:4px;font-size:0.82rem;font-weight:550;line-height:1;height:36px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;}
-  .nc::after{display:none!important;}
-  /* Mobile menu */
-  .hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px;color:var(--ch);}
-  .mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(250,249,246,0.98);z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:32px;backdrop-filter:blur(20px);}
-  .mobile-menu.open{display:flex;}
-  .mobile-menu a{font-size:1.3rem;font-weight:600;color:var(--ch);text-decoration:none;}
-  .mobile-menu .nc{font-size:1rem;padding:14px 40px;}
-  .mobile-close{position:absolute;top:20px;right:24px;background:none;border:none;cursor:pointer;color:var(--ch);}
+  --space-3xs:0.25rem;--space-2xs:0.5rem;--space-xs:0.75rem;--space-sm:1rem;
+  --space-md:1.5rem;--space-lg:2rem;--space-xl:3rem;--space-2xl:4.5rem;--space-3xl:7rem;
 
-  /* ── HERO ── */
-  .hero{max-width:1200px;margin:0 auto;padding:100px 40px 60px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
-  .hb{display:inline-flex;align-items:center;gap:8px;font-size:0.72rem;font-weight:550;color:var(--mid);padding:6px 14px;border:1px solid var(--border);border-radius:100px;margin-bottom:28px;}
-  .hb .dot{width:6px;height:6px;background:#4ade80;border-radius:50%;animation:pulse 2s infinite;}
-  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
-  .hero h1{font-size:2.8rem;font-weight:750;line-height:1.12;letter-spacing:-1.8px;margin-bottom:20px;}
-  .hero h1 em{font-style:normal;position:relative;}
-  .hero h1 em::after{content:'';position:absolute;bottom:2px;left:0;right:0;height:8px;background:var(--kakao);opacity:0.35;z-index:-1;}
-  .hero>div:first-child p{font-size:1.05rem;line-height:1.7;color:var(--mid);margin-bottom:36px;}
-  .hbtns{display:flex;gap:12px;}
-  .bkk{background:var(--kakao);color:var(--kt);padding:14px 32px;border-radius:4px;font-size:0.9rem;font-weight:600;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all 0.15s;}
-  .bkk:hover{filter:brightness(0.95);transform:translateY(-1px);}
-  .bkk svg{width:20px;height:20px;}
-  .bgh{background:var(--surface);color:var(--ch);padding:14px 32px;border-radius:4px;font-size:0.9rem;font-weight:500;border:1px solid var(--border);cursor:pointer;transition:all 0.15s;}
-  .bgh:hover{border-color:var(--ch);}
-  .hv{position:relative;}
-  .hi-dash{border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.15),0 0 0 1px rgba(0,0,0,0.08);background:var(--ch);}
-  .hi-dash-bar{display:flex;align-items:center;gap:6px;padding:10px 16px;background:rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.06);}
-  .hi-dash-bar .dd{width:8px;height:8px;}
-  .hi-dash-bar .du{flex:1;margin-left:8px;background:rgba(255,255,255,0.05);border-radius:3px;padding:3px 10px;font-size:0.6rem;color:rgba(255,255,255,0.25);}
-  .hi-dash-body{padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  .hi-dash-stat{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:6px;padding:12px;}
-  .hi-dash-stat-l{font-size:0.55rem;color:rgba(255,255,255,0.25);margin-bottom:4px;}
-  .hi-dash-stat-v{font-size:1rem;font-weight:700;color:rgba(255,255,255,0.85);}
-  .hi-dash-stat-c{font-size:0.5rem;color:#4ade80;margin-top:2px;}
-  .hi-dash-chart{grid-column:1/-1;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:6px;padding:12px;margin-top:4px;}
-  .hi-dash-chart-t{font-size:0.55rem;color:rgba(255,255,255,0.2);margin-bottom:10px;}
-  .hi-dash-bars{display:flex;align-items:flex-end;gap:3px;height:60px;}
-  .hi-dash-bar-i{flex:1;border-radius:2px 2px 0 0;}
-  .hi-dash-bar-i.a{background:rgba(255,255,255,0.12);}.hi-dash-bar-i.b{background:rgba(255,255,255,0.06);}
-  .hf-wrap{display:flex;gap:10px;margin-top:16px;}
-  .hf{background:var(--surface);border-radius:10px;padding:16px 20px;box-shadow:0 8px 30px rgba(0,0,0,0.08),0 0 0 1px rgba(0,0,0,0.04);flex:1;}
-  .hf-l{font-size:0.62rem;color:var(--light);font-weight:500;margin-bottom:4px;}
-  .hf-v{font-size:1.3rem;font-weight:800;letter-spacing:-0.5px;}
-  .hf-s{font-size:0.65rem;color:#4ade80;margin-top:3px;font-weight:500;}
+  --text-2xs:0.72rem;--text-xs:0.8rem;--text-sm:0.9rem;--text-md:1rem;--text-lg:1.15rem;
+  --text-xl:1.5rem;--text-2xl:2rem;--text-3xl:clamp(1.9rem,1.2rem + 2.6vw,2.9rem);
+  --text-display:clamp(2.3rem,1.3rem + 4.2vw,4.4rem);
 
-  /* ── DASHBOARD ── */
-  .sc{max-width:1200px;margin:0 auto;padding:0 40px;}
-  .sci{background:var(--ch);border-radius:12px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,0.15),0 0 0 1px rgba(0,0,0,0.08);}
-  .db{display:flex;align-items:center;gap:8px;padding:12px 20px;background:rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.06);}
-  .dd{width:10px;height:10px;border-radius:50%;}.dd.r{background:#ff5f57;}.dd.y{background:#febc2e;}.dd.g{background:#28c840;}
-  .du{flex:1;margin-left:12px;background:rgba(255,255,255,0.05);border-radius:4px;padding:5px 14px;font-size:0.7rem;color:rgba(255,255,255,0.3);}
-  .dbd{display:flex;min-height:340px;}
-  .ds{width:180px;background:rgba(255,255,255,0.03);border-right:1px solid rgba(255,255,255,0.06);padding:16px 12px;}
-  .di{padding:7px 10px;border-radius:4px;font-size:0.72rem;color:rgba(255,255,255,0.3);margin-bottom:3px;}
-  .di.on{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.8);}
-  .dm{flex:1;padding:20px 24px;}
-  .dmh{display:flex;justify-content:space-between;margin-bottom:20px;}
-  .dmt{font-size:1rem;font-weight:650;color:rgba(255,255,255,0.9);}
-  .dmd{font-size:0.7rem;color:rgba(255,255,255,0.2);}
-  .dms{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:20px;}
-  .dst{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:14px;}
-  .dst-l{font-size:0.65rem;color:rgba(255,255,255,0.25);margin-bottom:5px;}
-  .dst-v{font-size:1.2rem;font-weight:700;color:rgba(255,255,255,0.85);}
-  .dst-c{font-size:0.62rem;color:#4ade80;margin-top:3px;}
-  .dch{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:16px;}
-  .dch-t{font-size:0.68rem;color:rgba(255,255,255,0.25);margin-bottom:14px;}
-  .dcb{display:flex;align-items:flex-end;gap:5px;height:80px;}
-  .dcbi{flex:1;border-radius:2px 2px 0 0;height:0;transition:height 0.8s cubic-bezier(0.4,0,0.2,1);}
-  .dcbi.a{background:rgba(255,255,255,0.12);}.dcbi.b{background:rgba(255,255,255,0.06);}
-  .dcbi.animate{/* heights set via JS */}
-  .dtbl{margin-top:14px;}
-  .dtr{display:flex;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:0.72rem;color:rgba(255,255,255,0.35);opacity:0;transform:translateX(-10px);transition:opacity 0.4s,transform 0.4s;}
-  .dtr.hd{color:rgba(255,255,255,0.18);font-size:0.65rem;font-weight:550;opacity:1;transform:none;}
-  .dtr.show{opacity:1;transform:translateX(0);}
-  .dtr>span{flex:1;}
-  .sts{display:inline-block;padding:2px 8px;border-radius:100px;font-size:0.62rem;font-weight:500;}
-  .sts.ok{background:rgba(74,222,128,0.12);color:#4ade80;}.sts.wk{background:rgba(96,165,250,0.12);color:#60a5fa;}.sts.wt{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.3);}
-  .ssp{height:100px;}
+  --radius-sm:4px;--radius-md:8px;
+  --ease-out:cubic-bezier(0.16,1,0.3,1);--ease-in:cubic-bezier(0.7,0,0.84,0);--ease-in-out:cubic-bezier(0.65,0,0.35,1);
+  --dur-short:160ms;--dur-med:420ms;
+  --wrap:1180px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{overflow-x:clip;}
+html{scroll-behavior:smooth;scroll-padding-top:72px;}
+body{font-family:var(--font-body);background:var(--color-paper);color:var(--color-ink);-webkit-font-smoothing:antialiased;line-height:1.6;word-break:keep-all;}
+a{color:inherit;}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--space-lg);}
+.num{font-variant-numeric:tabular-nums;}
 
-  /* ── SECTIONS ── */
-  .se{font-size:0.68rem;font-weight:600;color:var(--light);text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;}
-  .st2{font-size:2rem;font-weight:750;letter-spacing:-1.2px;margin-bottom:16px;line-height:1.2;}
-  .sd{font-size:0.95rem;color:var(--mid);line-height:1.65;margin-bottom:56px;max-width:520px;}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:var(--space-2xs);white-space:nowrap;font:inherit;font-size:var(--text-sm);font-weight:650;padding:0.85rem 1.4rem;border-radius:var(--radius-sm);border:1px solid transparent;cursor:pointer;text-decoration:none;transition:background-color var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out),transform var(--dur-short) var(--ease-out);}
+.btn:active{transform:translateY(1px);}
+.btn:disabled{opacity:0.55;cursor:not-allowed;transform:none;}
+.btn svg{width:18px;height:18px;flex-shrink:0;}
+.btn-kakao{background:var(--color-accent);color:var(--color-accent-ink);}
+.btn-kakao:hover{background:var(--color-accent-hover);}
+.btn-line{background:transparent;color:var(--color-ink);border-color:var(--color-ink);}
+.btn-line:hover{background:var(--color-ink);color:var(--color-paper);}
+.btn-sm{padding:0.55rem 0.95rem;font-size:var(--text-xs);}
 
-  /* ── PAIN ── */
-  .pain{background:var(--ch);padding:100px 40px;position:relative;overflow:hidden;}
-  .pain::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1400&q=80') center/cover;opacity:0.06;}
-  .pin{max-width:1200px;margin:0 auto;position:relative;}
-  .pain .se{color:rgba(255,255,255,0.3);}.pain .st2{color:#fff;}.pain .sd{color:rgba(255,255,255,0.35);}
-  .pg{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-  .pc{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);padding:30px 28px;border-radius:8px;transition:background 0.15s;display:flex;gap:20px;align-items:flex-start;}
-  .pc:hover{background:rgba(255,255,255,0.07);}
-  .pc-icon{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:rgba(255,255,255,0.4);}
-  .pc h3{font-size:0.95rem;font-weight:650;color:rgba(255,255,255,0.9);margin-bottom:8px;}
-  .pc p{font-size:0.85rem;color:rgba(255,255,255,0.4);line-height:1.6;}
+/* nav — N9 */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in oklch,var(--color-paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--color-rule-2);}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:var(--space-md);}
+.wordmark{font-weight:800;font-size:1.05rem;letter-spacing:0.02em;text-decoration:none;}
+.nav-r{display:flex;align-items:center;gap:var(--space-md);}
+.nav-link{font-size:var(--text-sm);font-weight:550;color:var(--color-ink-2);text-decoration:none;white-space:nowrap;}
+.nav-link:hover{color:var(--color-ink);}
 
-  /* ── SERVICES ── */
-  .svcs{padding:100px 40px;background:var(--bg);}
-  .svci{max-width:1200px;margin:0 auto;}
-  .svc-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-bottom:56px;align-items:end;}
-  .svc-img{border-radius:10px;height:260px;object-fit:cover;box-shadow:0 8px 30px rgba(0,0,0,0.06),0 0 0 1px rgba(0,0,0,0.04);}
-  .sg{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-  .sk{background:var(--surface);padding:0;border-radius:8px;box-shadow:rgba(34,42,53,0.06) 0px 0px 0px 1px,rgba(34,42,53,0.04) 0px 3px 6px;transition:transform 0.2s,box-shadow 0.2s;overflow:hidden;}
-  .sk:hover{transform:translateY(-2px);box-shadow:rgba(34,42,53,0.08) 0px 0px 0px 1px,rgba(34,42,53,0.08) 0px 8px 20px;}
-  .sk-vis{height:140px;position:relative;overflow:hidden;}
-  .sk-vis img{width:100%;height:100%;object-fit:cover;}
-  .sk-vis-ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,var(--surface) 100%);}
-  .sk-body{padding:0 28px 28px;}
-  .sk-icon{width:40px;height:40px;border-radius:8px;background:var(--warm);display:flex;align-items:center;justify-content:center;border:1px solid var(--bl);color:var(--mid);margin-top:-20px;position:relative;z-index:1;}
-  .sk h3{font-size:1rem;font-weight:650;margin:14px 0 8px;letter-spacing:-0.3px;}
-  .sk p{font-size:0.85rem;color:var(--mid);line-height:1.6;}
-  .sk-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
-  .sk-tag{font-size:0.68rem;font-weight:500;color:var(--light);padding:4px 10px;border-radius:100px;border:1px solid var(--bl);background:var(--bg);}
+/* hero — split */
+.hero{padding:var(--space-2xl) 0 var(--space-3xl);}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--space-2xl);align-items:end;}
+.hero h1{font-size:var(--text-display);font-weight:780;line-height:1.14;letter-spacing:-0.035em;overflow-wrap:anywhere;min-width:0;}
+.hero h1 .mark{background:linear-gradient(transparent 62%,var(--color-accent) 62%,var(--color-accent) 92%,transparent 92%);}
+.hero-sub{margin-top:var(--space-md);font-size:var(--text-lg);color:var(--color-ink-2);max-width:34em;line-height:1.7;}
+.hero-cta{margin-top:var(--space-xl);display:flex;flex-wrap:wrap;gap:var(--space-xs);}
+.hero-note{margin-top:var(--space-sm);font-size:var(--text-xs);color:var(--color-ink-3);}
 
-  /* ── CASE ── */
-  .case{padding:100px 40px;background:var(--warm);border-top:1px solid var(--bl);border-bottom:1px solid var(--bl);}
-  .casi{max-width:1200px;margin:0 auto;}
-  .cc{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--surface);border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.08),0 0 0 1px rgba(0,0,0,0.04);}
-  .cimg{position:relative;overflow:hidden;}
-  .cimg img{width:100%;height:100%;object-fit:cover;min-height:450px;}
-  .cimg-ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,26,26,0.75) 0%,rgba(26,26,26,0.25) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:36px;}
-  .cimg-tag{font-size:0.65rem;font-weight:600;color:rgba(255,255,255,0.5);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;}
-  .cimg-title{font-size:1.3rem;font-weight:700;color:#fff;letter-spacing:-0.5px;line-height:1.3;}
-  .cbody{padding:48px;display:flex;flex-direction:column;justify-content:center;}
-  .ctag{font-size:0.7rem;font-weight:550;color:var(--light);letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;}
-  .cbody h3{font-size:1.5rem;font-weight:750;letter-spacing:-0.8px;line-height:1.3;margin-bottom:16px;}
-  .cbody>p{font-size:0.92rem;color:var(--mid);line-height:1.7;margin-bottom:32px;}
-  .cmets{display:flex;gap:36px;padding-top:24px;border-top:1px solid var(--bl);}
-  .cm h4{font-size:1.6rem;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums;}
-  .cm p{font-size:0.75rem;color:var(--light);margin-top:4px;}
-  .clink{display:inline-block;margin-top:24px;font-size:0.85rem;font-weight:550;color:var(--ch);border-bottom:1.5px solid var(--ch);padding-bottom:2px;cursor:pointer;}
+.recent{border-top:2px solid var(--color-ink);}
+.recent-h{display:flex;justify-content:space-between;align-items:baseline;padding:var(--space-sm) 0;font-size:var(--text-xs);font-weight:650;color:var(--color-ink-2);border-bottom:1px solid var(--color-rule);}
+.recent a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-sm);padding:var(--space-sm) 0;border-bottom:1px solid var(--color-rule);text-decoration:none;transition:padding-left var(--dur-short) var(--ease-out);}
+.recent a:hover{background:var(--color-paper-2);}
+.recent b{display:block;font-size:var(--text-md);font-weight:650;letter-spacing:-0.01em;}
+.recent small{display:block;font-size:var(--text-xs);color:var(--color-ink-3);margin-top:2px;}
+.recent .st{align-self:center;font-size:var(--text-2xs);font-weight:600;color:var(--color-ink-2);white-space:nowrap;}
+.recent .st.live{color:var(--color-ok);}
 
-  /* ── PROCESS ── */
-  .proc{padding:100px 40px;background:var(--bg);}
-  .proci{max-width:1200px;margin:0 auto;}
-  .proc-diff{font-size:0.88rem;color:var(--mid);line-height:1.6;margin-bottom:48px;max-width:520px;padding-left:16px;border-left:3px solid var(--kakao);}
-  .pflow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
-  .pstep{text-align:center;position:relative;}
-  .pstep-img{width:100%;height:180px;object-fit:cover;border-radius:10px 10px 0 0;border:1px solid var(--bl);border-bottom:none;}
-  .pstep-body{background:var(--surface);padding:28px 24px;border-radius:0 0 10px 10px;border:1px solid var(--bl);border-top:none;}
-  .pnum{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--ch);color:#fff;font-size:0.7rem;font-weight:700;margin-bottom:14px;margin-top:-16px;position:relative;z-index:1;}
-  .pstep h3{font-size:0.95rem;font-weight:650;margin-bottom:8px;}
-  .pstep p{font-size:0.84rem;color:var(--mid);line-height:1.6;}
-  .parrow{position:absolute;right:-18px;top:50%;transform:translateY(-50%);z-index:2;width:28px;height:28px;background:var(--bg);border:1px solid var(--bl);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--light);}
+/* section head */
+.sec{padding:var(--space-3xl) 0;}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2xl);align-items:end;margin-bottom:var(--space-2xl);}
+.sec-head h2{font-size:var(--text-3xl);font-weight:760;line-height:1.25;letter-spacing:-0.03em;overflow-wrap:anywhere;min-width:0;}
+.sec-head p{font-size:var(--text-md);color:var(--color-ink-2);max-width:32em;}
 
-  /* ── TEAM ── */
-  .team{padding:100px 40px;background:var(--ch);position:relative;overflow:hidden;}
-  .team::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(255,255,255,0.03) 0%,transparent 70%);}
-  .teami{max-width:1000px;margin:0 auto;position:relative;}
-  .team .se{color:rgba(255,255,255,0.25);}.team .st2{color:#fff;margin-bottom:20px;}
-  .team-desc{font-size:0.95rem;color:rgba(255,255,255,0.4);line-height:1.7;margin-bottom:48px;max-width:520px;}
-  .team-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
-  .team-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:28px;text-align:center;transition:background 0.15s;}
-  .team-card:hover{background:rgba(255,255,255,0.06);}
-  .team-icon{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,0.06);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.5);}
-  .team-card h4{font-size:0.9rem;font-weight:650;color:rgba(255,255,255,0.85);margin-bottom:6px;}
-  .team-card p{font-size:0.8rem;color:rgba(255,255,255,0.35);line-height:1.55;text-align:left;}
-  .team-card-detail{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;justify-content:center;}
-  .team-card-detail span{font-size:0.65rem;font-weight:500;color:rgba(255,255,255,0.3);padding:4px 10px;border-radius:100px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.02);}
-  .team-stats{display:flex;gap:48px;margin-top:48px;padding-top:32px;border-top:1px solid rgba(255,255,255,0.06);}
-  .team-stat h4{font-size:2rem;font-weight:800;color:#fff;letter-spacing:-1px;font-variant-numeric:tabular-nums;}
-  .team-stat p{font-size:0.75rem;color:rgba(255,255,255,0.3);margin-top:4px;}
-  /* Tech stack */
-  .team-tech{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px;}
-  .team-tech-tag{font-size:0.7rem;font-weight:500;color:rgba(255,255,255,0.35);padding:5px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.02);}
+/* cases — split rows, alternating */
+.cases{border-top:1px solid var(--color-rule);}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2xl);align-items:center;padding:var(--space-2xl) 0;border-bottom:1px solid var(--color-rule);}
+.case:nth-child(even) .case-text{order:2;}
+.case-ind{font-size:var(--text-xs);font-weight:650;color:var(--color-ink-2);display:flex;flex-wrap:wrap;gap:var(--space-2xs) var(--space-sm);align-items:center;}
+.case-ind .st{font-weight:600;padding:2px 10px;border:1px solid var(--color-rule);border-radius:100px;background:var(--color-surface);}
+.case-ind .st.live{border-color:var(--color-ok);color:var(--color-ok);}
+.case h3{margin-top:var(--space-sm);font-size:var(--text-xl);font-weight:740;line-height:1.4;letter-spacing:-0.02em;}
+.case p{margin-top:var(--space-sm);font-size:var(--text-md);color:var(--color-ink-2);line-height:1.75;max-width:34em;}
+.facts{list-style:none;margin-top:var(--space-lg);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-sm);border-top:1px solid var(--color-rule);padding-top:var(--space-md);}
+.facts b{display:block;font-size:var(--text-lg);font-weight:750;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;}
+.facts span{display:block;font-size:var(--text-xs);color:var(--color-ink-3);line-height:1.5;margin-top:2px;}
 
-  /* ── CONTACT ── */
-  .contact{padding:100px 40px;background:var(--bg);}
-  .coni{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
-  .cl h2{font-size:2rem;font-weight:750;letter-spacing:-1.2px;margin-bottom:16px;}
-  .cl>p{font-size:0.95rem;color:var(--mid);line-height:1.7;margin-bottom:8px;}
-  .cl .free{font-size:0.82rem;color:#4ade80;font-weight:550;margin-bottom:6px;display:block;}
-  .cl .response-time{font-size:0.78rem;color:var(--light);margin-bottom:32px;display:block;}
-  .ci{display:flex;flex-direction:column;gap:16px;}
-  .cii{display:flex;align-items:center;gap:14px;}
-  .ciic{width:40px;height:40px;border-radius:8px;background:var(--warm);border:1px solid var(--bl);display:flex;align-items:center;justify-content:center;color:var(--mid);}
-  .cil{font-size:0.72rem;color:var(--light);margin-bottom:2px;}
-  .civ{font-size:0.88rem;color:var(--ch);}
-  .fc{background:var(--surface);padding:36px;border-radius:10px;box-shadow:rgba(34,42,53,0.06) 0px 0px 0px 1px,rgba(34,42,53,0.04) 0px 3px 6px;position:relative;}
-  .fg{margin-bottom:18px;}
-  .fg label{display:block;font-size:0.78rem;font-weight:550;color:var(--mid);margin-bottom:8px;}
-  .fg input,.fg textarea{width:100%;padding:12px 16px;border:1px solid var(--border);border-radius:4px;font-size:0.88rem;font-family:inherit;background:var(--bg);color:var(--ch);outline:none;transition:border-color 0.15s;}
-  .fg input:focus,.fg textarea:focus{border-color:var(--ch);background:var(--surface);}
-  .fg textarea{height:100px;resize:vertical;}
-  .fsub{width:100%;background:var(--ch);color:#fff;padding:14px;border-radius:4px;font-size:0.9rem;font-weight:550;border:none;cursor:pointer;margin-top:4px;transition:background 0.15s;}
-  .fsub:hover{background:#111;}
-  /* Success state */
-  .form-success{display:none;position:absolute;inset:0;background:var(--surface);border-radius:10px;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;z-index:2;}
-  .form-success.show{display:flex;}
-  .form-success-icon{width:56px;height:56px;border-radius:50%;background:rgba(74,222,128,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
-  .form-success h3{font-size:1.2rem;font-weight:700;margin-bottom:8px;}
-  .form-success p{font-size:0.9rem;color:var(--mid);line-height:1.6;}
-  .form-success-back{margin-top:20px;background:none;border:1px solid var(--border);border-radius:4px;padding:10px 24px;font-size:0.85rem;font-weight:500;color:var(--ch);cursor:pointer;font-family:inherit;}
-  .form-success-back:hover{border-color:var(--ch);}
+/* figures — CSS-built output illustrations, no fake chrome */
+.fig{margin:0;min-width:0;}
+.fig-box{background:var(--color-surface);border:1px solid var(--color-rule);border-radius:var(--radius-md);padding:var(--space-md);font-size:var(--text-xs);overflow-x:auto;}
+.fig-box .tbl{min-width:300px;}
+.fig-title{display:flex;justify-content:space-between;gap:var(--space-sm);font-weight:700;font-size:var(--text-sm);margin-bottom:var(--space-sm);}
+.fig-title em{font-style:normal;font-weight:500;color:var(--color-ink-3);font-size:var(--text-xs);}
+.fig figcaption{margin-top:var(--space-2xs);font-size:var(--text-2xs);color:var(--color-ink-3);}
+.chip{display:inline-block;padding:1px 8px;border-radius:100px;font-size:var(--text-2xs);font-weight:600;background:var(--color-off-soft);color:var(--color-ink-2);white-space:nowrap;}
+.chip.ok{background:var(--color-ok-soft);color:var(--color-ok);}
+.chip.warn{background:var(--color-warn-soft);color:var(--color-accent-ink);}
+.chip.y{background:var(--color-accent);color:var(--color-accent-ink);}
 
-  /* ── CTA ── */
-  .cta{background:var(--kakao);padding:80px 40px;text-align:center;}
-  .cta h2{font-size:2rem;font-weight:750;letter-spacing:-1px;color:var(--kt);margin-bottom:10px;}
-  .cta p{font-size:0.95rem;color:rgba(60,30,30,0.5);margin-bottom:32px;}
-  .cta-btn{background:var(--kt);color:#fff;padding:15px 40px;border-radius:4px;font-size:0.95rem;font-weight:600;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all 0.15s;}
-  .cta-btn:hover{opacity:0.9;transform:translateY(-1px);}
+/* fig: production schedule */
+.sched{display:grid;grid-template-columns:64px repeat(5,minmax(0,1fr));gap:4px;}
+.sched .h{font-size:var(--text-2xs);color:var(--color-ink-3);text-align:center;padding-bottom:2px;}
+.sched .r{font-size:var(--text-2xs);font-weight:650;align-self:center;}
+.sched .c{height:38px;border-radius:var(--radius-sm);background:var(--color-paper-2);}
+.sched .c.on{background:var(--color-ink);color:var(--color-night-ink);font-size:var(--text-2xs);padding:4px 6px;line-height:1.3;overflow:hidden;}
+.sched .c.on.y{background:var(--color-accent);color:var(--color-accent-ink);}
+.sched .span2{grid-column:span 2;}
+.fig-foot{display:flex;flex-wrap:wrap;gap:var(--space-2xs);margin-top:var(--space-sm);padding-top:var(--space-sm);border-top:1px solid var(--color-rule-2);color:var(--color-ink-2);}
 
-  /* ── FOOTER ── */
-  .footer{background:var(--ch);padding:32px 40px;}
-  .fi{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;color:rgba(255,255,255,0.2);}
-  .fi-logo{font-weight:700;letter-spacing:2.5px;color:rgba(255,255,255,0.4);}
+/* fig: table (inquiry / meat / sheet) */
+.tbl{width:100%;border-collapse:collapse;font-size:var(--text-xs);}
+.tbl th{text-align:left;font-weight:600;color:var(--color-ink-3);font-size:var(--text-2xs);padding:0 8px 8px 0;border-bottom:1px solid var(--color-rule);}
+.tbl td{padding:9px 8px 9px 0;border-bottom:1px solid var(--color-rule-2);vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:0;}
+.tbl .r{text-align:right;font-variant-numeric:tabular-nums;}
+.tbl tr.best td{background:var(--color-accent-soft);}
+.tbl tr.best td:first-child{box-shadow:inset 3px 0 0 var(--color-accent);padding-left:8px;}
+.tbl .mut{color:var(--color-ink-3);}
+.tbl .link{color:var(--color-ink-3);font-family:ui-monospace,Consolas,monospace;font-size:var(--text-2xs);}
 
-  /* ── RESPONSIVE ── */
-  @media(max-width:768px){
-    .nls{display:none;}
-    .hamburger{display:block;}
-    .hero{grid-template-columns:1fr;padding:60px 20px 40px;}
-    .hero h1{font-size:2rem;letter-spacing:-1px;}
-    .hbtns{flex-direction:column;align-items:stretch;}
-    .hv{order:-1;}
-    .hf-wrap{flex-direction:column;}
-    .hf-v{font-size:1rem;}
-    .pg,.sg{grid-template-columns:1fr;}
-    .pflow{grid-template-columns:1fr;}.parrow{display:none;}
-    .cc{grid-template-columns:1fr;}
-    .cimg img{min-height:240px;}
-    .team-grid{grid-template-columns:1fr;}
-    .team-stats{flex-wrap:wrap;gap:24px;}
-    .coni{grid-template-columns:1fr;gap:40px;}
-    .svc-head{grid-template-columns:1fr;gap:24px;}
-    .dbd{flex-direction:column;}.ds{width:100%;border-right:none;border-bottom:1px solid rgba(255,255,255,0.06);}
-    .dms{grid-template-columns:1fr 1fr;}
-    .n{padding:16px 20px;}
-    .sc,.svcs,.proc,.case,.team,.contact,.cta,.pain,.footer{padding-left:20px;padding-right:20px;}
-  }
+/* fig: ad pipeline */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+.step{border:1px solid var(--color-rule);border-radius:var(--radius-sm);padding:8px;}
+.step b{display:block;font-size:var(--text-xs);}
+.step span{font-size:var(--text-2xs);color:var(--color-ink-3);}
+.step.is-done{border-color:var(--color-ink);}
+.step.now{border-color:var(--color-accent-ink);background:var(--color-accent-soft);}
+.frames{display:flex;align-items:flex-end;gap:var(--space-sm);margin-top:var(--space-md);}
+.frame{background:var(--color-paper-2);border:1px solid var(--color-rule);border-radius:var(--radius-sm);display:flex;align-items:flex-end;padding:6px;font-size:var(--text-2xs);font-weight:650;color:var(--color-ink-2);}
+.frame i{display:block;font-style:normal;}
+.f916{width:22%;aspect-ratio:9/16;}
+.f11{width:34%;aspect-ratio:1/1;}
+.f169{flex:1;aspect-ratio:16/9;}
+.frame.sub{position:relative;}
+.frame.sub::after{content:"";position:absolute;left:12%;right:12%;bottom:22%;height:6px;border-radius:3px;background:var(--color-ink-3);opacity:0.35;}
+
+/* services */
+.svc{list-style:none;border-top:2px solid var(--color-ink);}
+.svc li{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.4fr) minmax(0,1fr);gap:var(--space-lg);padding:var(--space-lg) 0;border-bottom:1px solid var(--color-rule);}
+.svc h3{font-size:var(--text-lg);font-weight:720;letter-spacing:-0.015em;}
+.svc p{font-size:var(--text-sm);color:var(--color-ink-2);}
+.svc .ex{font-size:var(--text-xs);color:var(--color-ink-3);line-height:1.7;}
+
+/* process — night band */
+.night{background:var(--color-night);color:var(--color-night-ink);}
+.night .sec-head p{color:var(--color-night-ink-2);}
+.proc{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-lg);counter-reset:p;}
+.proc li{border-top:1px solid var(--color-night-rule);padding-top:var(--space-md);counter-increment:p;}
+.proc li::before{content:counter(p);display:block;font-size:var(--text-2xl);font-weight:300;color:var(--color-accent);font-variant-numeric:tabular-nums;line-height:1;margin-bottom:var(--space-md);}
+.proc h3{font-size:var(--text-lg);font-weight:700;}
+.proc p{margin-top:var(--space-2xs);font-size:var(--text-sm);color:var(--color-night-ink-2);}
+.roles{margin-top:var(--space-2xl);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-lg);padding-top:var(--space-lg);border-top:1px solid var(--color-night-rule);}
+.roles b{display:block;font-size:var(--text-md);font-weight:700;}
+.roles span{display:block;margin-top:var(--space-3xs);font-size:var(--text-sm);color:var(--color-night-ink-2);}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--space-2xl);}
+.contact h2{font-size:var(--text-3xl);font-weight:760;line-height:1.25;letter-spacing:-0.03em;}
+.contact .lead{margin-top:var(--space-sm);color:var(--color-ink-2);}
+.ways{list-style:none;margin-top:var(--space-xl);border-top:1px solid var(--color-rule);}
+.ways li{display:flex;justify-content:space-between;gap:var(--space-sm);padding:var(--space-sm) 0;border-bottom:1px solid var(--color-rule);font-size:var(--text-sm);}
+.ways span{color:var(--color-ink-3);}
+.ways a{font-weight:650;text-decoration:none;border-bottom:1px solid var(--color-ink);}
+.ways a:hover{border-bottom-color:var(--color-accent-hover);background:var(--color-accent-soft);}
+.form{background:var(--color-surface);border:1px solid var(--color-rule);border-radius:var(--radius-md);padding:var(--space-xl);position:relative;}
+.fg{margin-bottom:var(--space-md);}
+.fg label{display:block;font-size:var(--text-xs);font-weight:650;margin-bottom:var(--space-2xs);}
+.fg input,.fg textarea{width:100%;font:inherit;font-size:var(--text-sm);padding:0.8rem 0.9rem;border:1px solid var(--color-rule);border-radius:var(--radius-sm);background:var(--color-paper);color:var(--color-ink);transition:border-color var(--dur-short) var(--ease-out);}
+.fg input:hover,.fg textarea:hover{border-color:var(--color-ink-3);}
+.fg input:focus-visible,.fg textarea:focus-visible{outline:2px solid var(--color-focus);outline-offset:0;border-color:var(--color-focus);}
+.fg input[aria-invalid="true"]{border-color:var(--color-err);}
+.fg textarea{min-height:140px;resize:vertical;}
+.f-err{min-height:1.4em;font-size:var(--text-xs);color:var(--color-err);margin-bottom:var(--space-2xs);}
+.form .btn{width:100%;justify-content:center;}
+.btn-ink{background:var(--color-ink);color:var(--color-paper);}
+.btn-ink:hover{background:var(--color-night-2);}
+.done{display:none;position:absolute;inset:0;background:var(--color-surface);border-radius:var(--radius-md);padding:var(--space-xl);flex-direction:column;justify-content:center;gap:var(--space-sm);}
+.done.show{display:flex;}
+.done h3{font-size:var(--text-xl);font-weight:740;}
+.done p{color:var(--color-ink-2);font-size:var(--text-sm);}
+.done .btn{width:auto;align-self:flex-start;}
+
+/* footer — Ft5 statement */
+.foot{background:var(--color-night);color:var(--color-night-ink);padding:var(--space-3xl) 0 var(--space-xl);}
+.foot-line{font-size:var(--text-3xl);font-weight:760;line-height:1.3;letter-spacing:-0.03em;max-width:22em;overflow-wrap:anywhere;}
+.foot .btn{margin-top:var(--space-xl);}
+.foot-meta{margin-top:var(--space-3xl);padding-top:var(--space-md);border-top:1px solid var(--color-night-rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-sm);font-size:var(--text-xs);color:var(--color-night-ink-2);}
+.foot-meta b{color:var(--color-night-ink);font-weight:800;letter-spacing:0.02em;}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(12px);transition:opacity var(--dur-med) var(--ease-out),transform var(--dur-med) var(--ease-out);}
+.reveal.visible{opacity:1;transform:none;}
+.case .fig.reveal{transition-delay:90ms;}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .reveal{transform:none;transition:opacity 120ms linear;}
+  .btn,.recent a{transition:none;}
+}
+
+@media (max-width:900px){
+  .hero .wrap,.sec-head,.case,.contact .wrap{grid-template-columns:minmax(0,1fr);gap:var(--space-xl);}
+  .case:nth-child(even) .case-text{order:0;}
+  .svc li{grid-template-columns:minmax(0,1fr);gap:var(--space-2xs);}
+  .proc,.roles{grid-template-columns:minmax(0,1fr);}
+  .sec{padding:var(--space-2xl) 0;}
+  .hero{padding:var(--space-xl) 0 var(--space-2xl);}
+}
+@media (max-width:520px){
+  .wrap{padding:0 var(--space-md);}
+  .nav-link{display:none;}
+  .facts{grid-template-columns:minmax(0,1fr);gap:var(--space-xs);}
+  .form{padding:var(--space-md);}
+  .fig-box{padding:var(--space-sm);}
+  .sched{grid-template-columns:48px repeat(5,minmax(0,1fr));}
+  .hero-cta .btn{flex:1 1 100%;justify-content:center;}
+}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav class="nw">
-  <div class="n">
-    <a class="nl" href="#top">CODEBODA</a>
-    <div class="nls">
-      <a href="#services" data-section="services" onclick="gtag('event','nav_click_services')">서비스</a>
-      <a href="#cases" data-section="cases" onclick="gtag('event','nav_click_cases')">사례</a>
-      <a href="#process" data-section="process" onclick="gtag('event','nav_click_process')">프로세스</a>
-      <a href="#contact" class="nc" onclick="gtag('event','nav_click_contact')">상담 신청</a>
+<nav class="nav" aria-label="주요">
+  <div class="wrap">
+    <a class="wordmark" href="#top">CODEBODA</a>
+    <div class="nav-r">
+      <a class="nav-link" href="#cases" onclick="gtag('event','nav_click_cases')">사례</a>
+      <a class="nav-link" href="#process" onclick="gtag('event','nav_click_process')">진행 방식</a>
+      <a class="nav-link" href="#contact" onclick="gtag('event','nav_click_contact')">문의</a>
+      <a class="btn btn-kakao btn-sm" href="https://pf.kakao.com/_lxaxaTX/chat" target="_blank" rel="noopener" onclick="gtag('event','kakao_chat_nav')">카카오톡 상담</a>
     </div>
-    <button class="hamburger" onclick="document.getElementById('mmenu').classList.add('open')" aria-label="메뉴">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
   </div>
 </nav>
-<div class="mobile-menu" id="mmenu">
-  <button class="mobile-close" onclick="this.parentElement.classList.remove('open')" aria-label="닫기">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-  </button>
-  <a href="#services" onclick="this.parentElement.classList.remove('open')">서비스</a>
-  <a href="#cases" onclick="this.parentElement.classList.remove('open')">사례</a>
-  <a href="#process" onclick="this.parentElement.classList.remove('open')">프로세스</a>
-  <a href="#contact" class="nc" onclick="this.parentElement.classList.remove('open')">상담 신청</a>
-</div>
 
-<!-- HERO -->
+<main>
 <section class="hero" id="top">
-  <div>
-    <div class="hb"><span class="dot"></span> 프로젝트 상담 가능</div>
-    <h1>반복되는 업무를<br>자동화하고,<br><em>시스템으로 만듭니다</em></h1>
-    <p>엑셀과 수작업에 쓰는 시간, 절반 이상 줄일 수 있습니다.<br>우리 회사 업무 흐름에 맞는 시스템을 설계하고 개발합니다.</p>
-    <div class="hbtns">
-      <button class="bkk" onclick="gtag('event','kakao_chat_hero');window.open('https://pf.kakao.com/_lxaxaTX/chat','_blank')">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.88 5.32 4.7 6.73-.15.56-.82 2.95-.85 3.12 0 0-.01.06.03.09.04.02.09.01.09.01.12-.02 3.47-2.28 4.01-2.66.65.09 1.32.14 2.02.14 5.52 0 10-3.58 10-8 0-4.42-4.48-8-10-8z"/></svg>
-        카카오톡 상담
-      </button>
-      <button class="bgh" onclick="gtag('event','hero_cta_contact');location.href='#contact'">문의 남기기</button>
-    </div>
-  </div>
-  <div class="hv">
-    <div class="hi-dash">
-      <div class="hi-dash-bar"><div class="dd r"></div><div class="dd y"></div><div class="dd g"></div><div class="du">app.client-system.co.kr</div></div>
-      <div class="hi-dash-body">
-        <div class="hi-dash-stat"><div class="hi-dash-stat-l">오늘 주문</div><div class="hi-dash-stat-v">127</div><div class="hi-dash-stat-c">+12%</div></div>
-        <div class="hi-dash-stat"><div class="hi-dash-stat-l">생산 진행</div><div class="hi-dash-stat-v">84%</div><div class="hi-dash-stat-c">정상 가동</div></div>
-        <div class="hi-dash-stat"><div class="hi-dash-stat-l">출고 대기</div><div class="hi-dash-stat-v">23</div><div class="hi-dash-stat-c">오늘 예정</div></div>
-        <div class="hi-dash-stat"><div class="hi-dash-stat-l">알림 발송</div><div class="hi-dash-stat-v">56</div><div class="hi-dash-stat-c">자동 완료</div></div>
-        <div class="hi-dash-chart">
-          <div class="hi-dash-chart-t">주간 생산량</div>
-          <div class="hi-dash-bars">
-            <div class="hi-dash-bar-i a" style="height:40%"></div><div class="hi-dash-bar-i b" style="height:25%"></div>
-            <div class="hi-dash-bar-i a" style="height:60%"></div><div class="hi-dash-bar-i b" style="height:35%"></div>
-            <div class="hi-dash-bar-i a" style="height:75%"></div><div class="hi-dash-bar-i b" style="height:50%"></div>
-            <div class="hi-dash-bar-i a" style="height:85%"></div><div class="hi-dash-bar-i b" style="height:55%"></div>
-            <div class="hi-dash-bar-i a" style="height:65%"></div><div class="hi-dash-bar-i b" style="height:45%"></div>
-            <div class="hi-dash-bar-i a" style="height:90%"></div><div class="hi-dash-bar-i b" style="height:60%"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="hf-wrap">
-      <div class="hf">
-        <div class="hf-l">관리 시간</div>
-        <div class="hf-v" data-count="70" data-suffix="%" style="color:var(--ch);">0%</div>
-        <div class="hf-s">절감</div>
-      </div>
-      <div class="hf">
-        <div class="hf-l">출고 누락</div>
-        <div class="hf-v" style="color:var(--ch);">0건</div>
-        <div class="hf-s">사고 제로</div>
-      </div>
-      <div class="hf">
-        <div class="hf-l">평균 개발</div>
-        <div class="hf-v" data-count="2" data-suffix="개월" style="color:var(--ch);">0개월</div>
-        <div class="hf-s">빠른 도입</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- spacer -->
-<div style="height:60px;"></div>
-
-<!-- PAIN -->
-<section class="pain">
-  <div class="pin reveal">
-    <p class="se">이런 상황 아니신가요</p>
-    <h2 class="st2">매일 같은 고민,<br>이제 끝낼 수 있습니다</h2>
-    <p class="sd">많은 기업이 같은 문제를 겪고 있습니다.</p>
-    <div class="pg">
-      <div class="pc"><div class="pc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div><div><h3>엑셀이 한계에 도달했다</h3><p>주문이 늘면서 수식 오류와 복사-붙여넣기가 일상이 됐습니다.</p></div></div>
-      <div class="pc"><div class="pc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg></div><div><h3>같은 작업을 매일 반복한다</h3><p>같은 데이터를 옮기고, 같은 알림을 보내고, 같은 보고서를 만듭니다.</p></div></div>
-      <div class="pc"><div class="pc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div><h3>기성 솔루션이 안 맞는다</h3><p>ERP를 도입했지만 결국 엑셀로 돌아왔습니다.</p></div></div>
-      <div class="pc"><div class="pc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div><h3>어디에 맡겨야 할지 모르겠다</h3><p>견적은 천차만별, 결과물이 기대와 다를까 불안합니다.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="svcs reveal" id="services">
-  <div class="svci">
-    <div class="svc-head">
-      <div><p class="se">서비스</p><h2 class="st2">도메인에 맞게,<br>필요한 것만</h2><p style="font-size:0.95rem;color:var(--mid);line-height:1.65;margin-top:16px;">모든 업종에 같은 솔루션을 끼워맞추지 않습니다.<br>업무를 이해하고, 그 흐름에 맞는 시스템을 설계합니다.</p></div>
-      <img class="svc-img" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=80" alt="">
-    </div>
-    <div class="sg">
-      <div class="sk"><div class="sk-vis"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80" alt=""><div class="sk-vis-ov"></div></div><div class="sk-body"><div class="sk-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div><h3>맞춤 업무 시스템</h3><p>우리 회사 업무 흐름 그대로 동작하는 관리 시스템.</p><div class="sk-tags"><span class="sk-tag">생산 관리</span><span class="sk-tag">주문 관리</span><span class="sk-tag">재고</span><span class="sk-tag">고객 관리</span></div></div></div>
-      <div class="sk"><div class="sk-vis"><img src="https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?w=600&q=80" alt=""><div class="sk-vis-ov"></div></div><div class="sk-body"><div class="sk-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div><h3>업무 자동화</h3><p>반복 수작업을 자동으로. 알림, 보고서, 데이터 동기화.</p><div class="sk-tags"><span class="sk-tag">카카오 알림톡</span><span class="sk-tag">자동 리포트</span><span class="sk-tag">데이터 연동</span></div></div></div>
-      <div class="sk"><div class="sk-vis"><img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=600&q=80" alt=""><div class="sk-vis-ov"></div></div><div class="sk-body"><div class="sk-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><h3>예약과 스케줄링</h3><p>온라인으로 예약 받고 일정을 자동 관리합니다.</p><div class="sk-tags"><span class="sk-tag">서비스 예약</span><span class="sk-tag">상담 예약</span><span class="sk-tag">일정 자동 배정</span></div></div></div>
-      <div class="sk"><div class="sk-vis"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80" alt=""><div class="sk-vis-ov"></div></div><div class="sk-body"><div class="sk-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div><h3>관리자 대시보드</h3><p>흩어진 데이터를 한 화면에서 확인합니다.</p><div class="sk-tags"><span class="sk-tag">매출 현황</span><span class="sk-tag">생산 진행률</span><span class="sk-tag">고객 통계</span></div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- CASE -->
-<section class="case" id="cases">
-  <div class="casi reveal">
-    <p class="se">도입 사례</p>
-    <h2 class="st2">만든 시스템이 일하는 방식을 바꿨습니다</h2><p class="sd"></p>
-    <div class="cc">
-      <div class="cimg"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=800&q=80" alt="커피 원두"><div class="cimg-ov"><div class="cimg-tag">Before</div><div class="cimg-title">수기 장부와 엑셀로<br>생산 일정을 관리하던 현장</div></div></div>
-      <div class="cbody">
-        <span class="ctag">콜드브루 제조사 &middot; 생산관리 + 자동 알림</span>
-        <h3>수기 관리에서<br>자동화까지</h3>
-        <p>주문 접수부터 생산 일정, 출고까지 하나의 시스템으로 통합. 공정 상태가 바뀌면 카카오 알림톡이 자동 발송됩니다.</p>
-        <div class="cmets">
-          <div class="cm"><h4 data-count="70" data-suffix="%">0%</h4><p>관리 시간 절감</p></div>
-          <div class="cm"><h4>0건</h4><p>출고 누락</p></div>
-          <div class="cm"><h4 data-count="2" data-suffix="개월">0개월</h4><p>개발 기간</p></div>
-        </div>
-        <a class="clink" onclick="gtag('event','case_detail_click')">사례 자세히 보기</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section class="proc reveal" id="process">
-  <div class="proci">
-    <p class="se">진행 방식</p>
-    <h2 class="st2">이렇게 진행됩니다</h2>
-    <p class="proc-diff">담당 팀이 처음부터 끝까지 함께합니다.<br>중간에 사람이 바뀌거나, 소통이 끊기는 일이 없습니다.</p>
-    <div class="pflow">
-      <div class="pstep"><img class="pstep-img" src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=500&q=80" alt="기획 와이어프레임"><div class="pstep-body"><div class="pnum">1</div><h3>업무 파악</h3><p>현재 업무 흐름을 듣고<br>핵심 문제를 함께 정의합니다.</p></div><div class="parrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></div>
-      <div class="pstep"><img class="pstep-img" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500&q=80" alt="코드 화면"><div class="pstep-body"><div class="pnum">2</div><h3>설계와 개발</h3><p>필요한 기능만 골라서<br>빠르게 만들어 보여드립니다.</p></div><div class="parrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></div>
-      <div class="pstep"><img class="pstep-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=500&q=80" alt="깔끔한 오피스"><div class="pstep-body"><div class="pnum">3</div><h3>도입과 지원</h3><p>직원분들 교육부터<br>운영 안정화까지 함께합니다.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- TEAM -->
-<section class="team reveal">
-  <div class="teami">
-    <p class="se">팀 소개</p>
-    <h2 class="st2">기획부터 운영까지,<br>한 팀이 책임집니다</h2>
-    <p class="team-desc">CODEBODA는 기획, 디자인, 개발을 한 팀에서 해결합니다.<br>외주 돌림 없이, 담당 팀이 처음부터 끝까지 함께합니다.</p>
-    <div class="team-grid">
-      <div class="team-card">
-        <div class="team-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div>
-        <h4>기획 / 컨설팅</h4>
-        <p>현장의 업무 흐름을 직접 분석하고, 시스템의 범위와 우선순위를 설계합니다. 기성 솔루션 도입 실패 경험이 있는 기업의 재설계도 다수 수행했습니다.</p>
-        <div class="team-card-detail">
-          <span>업무 프로세스 분석</span>
-          <span>시스템 요구사항 정의</span>
-          <span>기존 시스템 진단</span>
-        </div>
-      </div>
-      <div class="team-card">
-        <div class="team-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
-        <h4>UI/UX 디자인</h4>
-        <p>현장 직원이 교육 없이 바로 쓸 수 있는 화면을 만듭니다. 관리자 대시보드부터 모바일 현장용 인터페이스까지.</p>
-        <div class="team-card-detail">
-          <span>와이어프레임 / 프로토타입</span>
-          <span>반응형 웹 디자인</span>
-          <span>모바일 앱 UI</span>
-        </div>
-      </div>
-      <div class="team-card">
-        <div class="team-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-        <h4>풀스택 개발</h4>
-        <p>프론트엔드, 백엔드, 데이터베이스, 배포까지 전 과정을 자체 처리합니다. 외부 알림(카카오톡, 이메일) 연동과 외부 시스템 API 통합 경험 다수.</p>
-        <div class="team-card-detail">
-          <span>웹 / 모바일 앱</span>
-          <span>API 설계 / 통합</span>
-          <span>클라우드 인프라</span>
-        </div>
-      </div>
-    </div>
-    <div class="team-tech">
-      <span class="team-tech-tag">React</span><span class="team-tech-tag">Next.js</span>
-      <span class="team-tech-tag">Flutter</span><span class="team-tech-tag">Node.js</span>
-      <span class="team-tech-tag">Python</span><span class="team-tech-tag">PostgreSQL</span>
-      <span class="team-tech-tag">Supabase</span><span class="team-tech-tag">AWS</span>
-      <span class="team-tech-tag">Vercel</span><span class="team-tech-tag">Firebase</span>
-    </div>
-    <div class="team-stats">
-      <div class="team-stat"><h4 data-count="30" data-suffix="+">0+</h4><p>누적 프로젝트</p></div>
-      <div class="team-stat"><h4>제조 / 서비스 / 교육</h4><p>주요 도입 업종</p></div>
-      <div class="team-stat"><h4>기획~운영</h4><p>원스톱 대응</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="coni reveal">
-    <div class="cl">
-      <p class="se">문의</p>
-      <h2>이야기를 들려주세요</h2>
-      <p>현재 겪고 계신 문제를 자유롭게 적어주세요.</p>
-      <span class="free">초기 상담은 무료입니다.</span>
-      <span class="response-time">평일 기준 24시간 내 회신드립니다.</span>
-      <div class="ci">
-        <div class="cii"><div class="ciic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" opacity="0.6"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.88 5.32 4.7 6.73-.15.56-.82 2.95-.85 3.12 0 0-.01.06.03.09.04.02.09.01.09.01.12-.02 3.47-2.28 4.01-2.66.65.09 1.32.14 2.02.14 5.52 0 10-3.58 10-8 0-4.42-4.48-8-10-8z"/></svg></div><div><div class="cil">카카오톡</div><div class="civ"><a href="https://pf.kakao.com/_lxaxaTX/chat" target="_blank" style="color:var(--ch);text-decoration:none;" onclick="gtag('event','kakao_chat_contact')">CODEBODA</a></div></div></div>
-        <div class="cii"><div class="ciic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="cil">이메일</div><div class="civ">codeboda.official@gmail.com</div></div></div>
-      </div>
-    </div>
+  <div class="wrap">
     <div>
-      <div class="fc" id="contactForm">
-        <div class="form-success" id="formSuccess">
-          <div class="form-success-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <h3>문의가 접수되었습니다</h3>
-          <p>평일 기준 24시간 내에 연락드리겠습니다.<br>감사합니다.</p>
-          <button class="form-success-back" onclick="resetForm()">추가 문의하기</button>
-        </div>
-        <div class="fg"><label>이름</label><input type="text" placeholder="홍길동" id="fname"></div>
-        <div class="fg"><label>연락처</label><input type="text" placeholder="010-0000-0000 또는 이메일" id="fcontact"></div>
-        <div class="fg"><label>어떤 업무를 시스템화하고 싶으신가요?</label><textarea placeholder="현재 겪고 계신 문제나 원하시는 시스템에 대해 자유롭게 적어주세요." id="fmsg"></textarea></div>
-        <button class="fsub" onclick="submitForm()">문의 보내기</button>
+      <h1>반복되는 업무를<br><span class="mark">시스템으로</span> 바꿉니다</h1>
+      <p class="hero-sub">칠판 달력, 엑셀 장부, 매일 하는 복사·붙여넣기. 지금 일하는 방식을 그대로 듣고, 그 흐름에 맞는 시스템을 설계하고 만듭니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-kakao" href="https://pf.kakao.com/_lxaxaTX/chat" target="_blank" rel="noopener" onclick="gtag('event','kakao_chat_hero')">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.88 5.32 4.7 6.73-.15.56-.82 2.95-.85 3.12 0 0-.01.06.03.09.04.02.09.01.09.01.12-.02 3.47-2.28 4.01-2.66.65.09 1.32.14 2.02.14 5.52 0 10-3.58 10-8 0-4.42-4.48-8-10-8z"/></svg>
+          카카오톡으로 상담하기
+        </a>
+        <a class="btn btn-line" href="#contact" onclick="gtag('event','hero_cta_contact')">문의 남기기</a>
       </div>
+      <p class="hero-note">초기 상담은 무료입니다. 평일 기준 24시간 안에 회신드립니다.</p>
+    </div>
+    <div class="recent" aria-label="최근 작업">
+      <div class="recent-h"><span>최근 작업</span><span>5건</span></div>
+      <a href="#case-erp" onclick="gtag('event','case_detail_click',{case:'erp'})"><div><b>콜드브루 제조사 생산 관리</b><small>칠판 달력을 생산 예약·공정 시스템으로</small></div><span class="st">1차 구축</span></a>
+      <a href="#case-ins" onclick="gtag('event','case_detail_click',{case:'insurance'})"><div><b>보험 상담 문의 자동화</b><small>문의 분류, 알림톡, 설계사 배정</small></div><span class="st live">2단계 진행</span></a>
+      <a href="#case-ad" onclick="gtag('event','case_detail_click',{case:'ad'})"><div><b>광고 영상 소재 제작 도구</b><small>브리핑에서 컷 영상·자막까지</small></div><span class="st">납품</span></a>
+      <a href="#case-meat" onclick="gtag('event','case_detail_click',{case:'meat'})"><div><b>고깃집 도매가 비교</b><small>도매처 두 곳을 엑셀 표 하나로</small></div><span class="st">납품</span></a>
+      <a href="#case-resale" onclick="gtag('event','case_detail_click',{case:'resale'})"><div><b>중고 매물 상태 점검</b><small>1,322건을 구글 시트에 자동 표시</small></div><span class="st">납품·유지보수</span></a>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
-<section class="cta">
-  <h2>지금 바로 상담하세요</h2>
-  <p>카카오톡으로 편하게 시작하세요. 비용은 상담 후 안내드립니다.</p>
-  <button class="cta-btn" onclick="gtag('event','kakao_chat_bottom');window.open('https://pf.kakao.com/_lxaxaTX/chat','_blank')">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.88 5.32 4.7 6.73-.15.56-.82 2.95-.85 3.12 0 0-.01.06.03.09.04.02.09.01.09.01.12-.02 3.47-2.28 4.01-2.66.65.09 1.32.14 2.02.14 5.52 0 10-3.58 10-8 0-4.42-4.48-8-10-8z"/></svg>
-    카카오톡으로 상담하기
-  </button>
+<section class="sec" id="cases" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>업종은 달라도,<br>덜어낸 건 같은 일이었습니다</h2>
+      <p>제조, 보험, 광고, 외식, 커머스. 사람이 손으로 옮기고 확인하던 일을 시스템이 맡도록 바꿨습니다. 오른쪽 그림은 각 시스템이 보여주는 화면을 예시 데이터로 옮긴 것입니다.</p>
+    </div>
+
+    <div class="cases">
+      <article class="case" id="case-erp">
+        <div class="case-text reveal">
+          <div class="case-ind"><span>콜드브루 추출 제조사 · 생산 예약·공정 관리</span><span class="st">1차 구축</span></div>
+          <h3>칠판 달력으로 돌리던 생산 일정을 하나의 시스템으로</h3>
+          <p>고객사가 원두를 맡기면 소형·중형·대형 추출기에 나눠 생산합니다. 칠판에 적던 일정을 온라인 예약으로 받고, 추출기 용량에 맞춰 자동 또는 수동으로 배정합니다. 공정 상태가 바뀌면 고객사에 알림이 갑니다.</p>
+          <ul class="facts"><li><b>추출기 3종</b><span>용량 기준 자동·수동 배정</span></li><li><b>권한 3단계</b><span>관리자 · 작업자 · 고객사</span></li><li><b>2개월치</b><span>예약 달력 매월 자동 오픈</span></li></ul>
+        </div>
+        <figure class="fig reveal">
+          <div class="fig-box">
+            <div class="fig-title"><span>추출기 배정 현황</span><em>이번 주</em></div>
+            <div class="sched" role="img" aria-label="추출기 세 대의 주간 생산 배정 예시">
+              <span></span><span class="h">월</span><span class="h">화</span><span class="h">수</span><span class="h">목</span><span class="h">금</span>
+              <span class="r">대형</span><span class="c on span2">A사 원두<br>추출</span><span class="c"></span><span class="c on y">C사<br>대기</span><span class="c"></span>
+              <span class="r">중형</span><span class="c"></span><span class="c on">B사<br>추출</span><span class="c on">B사<br>추출</span><span class="c"></span><span class="c on">D사</span>
+              <span class="r">소형</span><span class="c on">E사</span><span class="c"></span><span class="c"></span><span class="c on span2">F사 시음용</span>
+            </div>
+            <div class="fig-foot"><span class="chip ok">추출 중 2</span><span class="chip warn">배정 대기 1</span><span class="chip">이번 주 빈 자리 6</span></div>
+          </div>
+          <figcaption>화면 구성 예시 · 실제 고객 데이터 아님</figcaption>
+        </figure>
+      </article>
+
+      <article class="case" id="case-ins">
+        <div class="case-text reveal">
+          <div class="case-ind"><span>보험 상담 플랫폼 · 문의 자동화·설계사 배정</span><span class="st live">2단계 진행</span></div>
+          <h3>하루 100건의 문의, 분류부터 배정까지</h3>
+          <p>전화, 문자, 카카오톡으로 대표 한 사람에게 몰리던 문의를 유형별로 자동 분류하고 접수 즉시 안내 알림톡을 보냅니다. 1단계 자동화를 마치고, 지금은 설계사의 자격과 성과를 반영해 문의를 배정하는 관리 대시보드를 만들고 있습니다.</p>
+          <ul class="facts"><li><b>5개 유형</b><span>문의 자동 분류 · 정보 수집</span></li><li><b>설계사 40명</b><span>규칙 기반 배정</span></li><li><b>알림톡</b><span>접수 즉시 1차 안내</span></li></ul>
+        </div>
+        <figure class="fig reveal">
+          <div class="fig-box">
+            <div class="fig-title"><span>오늘 들어온 문의</span><em>자동 분류됨</em></div>
+            <table class="tbl"><!-- ui-craft-detect-ignore (5행 예시 표, .fig-box가 overflow-x:auto) -->
+              <thead><tr><th>접수</th><th>유형</th><th>배정</th><th>안내</th></tr></thead>
+              <tbody>
+                <tr><td>카카오톡</td><td><span class="chip">보장 분석</span></td><td>김○○ 설계사</td><td><span class="chip ok">발송됨</span></td></tr>
+                <tr><td>문자</td><td><span class="chip">보험금 청구</span></td><td>이○○ 설계사</td><td><span class="chip ok">발송됨</span></td></tr>
+                <tr><td>전화</td><td><span class="chip">신규 가입</span></td><td class="mut">배정 중</td><td><span class="chip ok">발송됨</span></td></tr>
+                <tr><td>카카오톡</td><td><span class="chip">리모델링</span></td><td>박○○ 설계사</td><td><span class="chip warn">정보 대기</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>화면 구성 예시 · 실제 고객 데이터 아님</figcaption>
+        </figure>
+      </article>
+
+      <article class="case" id="case-ad">
+        <div class="case-text reveal">
+          <div class="case-ind"><span>중소기업 광고팀 · 광고 영상 소재 제작</span><span class="st">납품</span></div>
+          <h3>브리핑 한 장으로 컷 단위 광고 소재까지</h3>
+          <p>제품 정보와 타깃을 입력하면 스크립트, 컷 이미지, 컷 영상, 나레이션과 자막이 차례로 만들어집니다. 단계마다 담당자가 확인하고 고칠 수 있게 설계해 결과물 품질은 팀이 직접 관리합니다.</p>
+          <ul class="facts"><li><b>4단계 검수</b><span>스크립트 · 이미지 · 영상 · 자막</span></li><li><b>3개 규격</b><span>9:16 · 1:1 · 16:9 동시 제작</span></li><li><b>일괄 다운로드</b><span>컷별 영상 · 음성 · 자막</span></li></ul>
+        </div>
+        <figure class="fig reveal">
+          <div class="fig-box">
+            <div class="fig-title"><span>신제품 런칭 소재</span><em>컷 6개</em></div>
+            <div class="steps">
+              <div class="step is-done"><b>스크립트</b><span>확인 완료</span></div>
+              <div class="step is-done"><b>컷 이미지</b><span>확인 완료</span></div>
+              <div class="step now"><b>컷 영상</b><span>검토 중</span></div>
+              <div class="step"><b>자막·음성</b><span>대기</span></div>
+            </div>
+            <div class="frames" role="img" aria-label="세로, 정사각, 가로 세 가지 규격 미리보기">
+              <div class="frame sub f916"><i>9:16</i></div>
+              <div class="frame sub f11"><i>1:1</i></div>
+              <div class="frame sub f169"><i>16:9</i></div>
+            </div>
+          </div>
+          <figcaption>화면 구성 예시 · 실제 고객 데이터 아님</figcaption>
+        </figure>
+      </article>
+
+      <article class="case" id="case-meat">
+        <div class="case-text reveal">
+          <div class="case-ind"><span>고깃집 · 육류 도매 가격 비교</span><span class="st">납품</span></div>
+          <h3>두 사이트를 오가던 한우 매입 비교를 엑셀 표 하나로</h3>
+          <p>육류 도매 플랫폼 두 곳에 자동으로 로그인해 상품을 모으고, 사장님이 정한 부위별 기준(등급, 마블링, 성숙도 등)으로 추려 비교표 하나로 정리합니다. 돼지고기와 수입육은 kg당 단가순으로 함께 보여줍니다.</p>
+          <ul class="facts"><li><b>도매처 2곳</b><span>상품 자동 수집 · 통합</span></li><li><b>5개 부위</b><span>사장님 기준으로 자동 선별</span></li><li><b>약 11분</b><span>전체 실행 시간</span></li></ul>
+        </div>
+        <figure class="fig reveal">
+          <div class="fig-box">
+            <div class="fig-title"><span>한우 매입 비교표</span><em>기준 통과 상품만</em></div>
+            <table class="tbl"><!-- ui-craft-detect-ignore (5행 예시 표, .fig-box가 overflow-x:auto) -->
+              <thead><tr><th>부위</th><th>등급</th><th>도매처</th><th class="r">kg당</th></tr></thead>
+              <tbody>
+                <tr class="best"><td>등심</td><td>1++ (9)</td><td>A 도매</td><td class="r">최저가</td></tr>
+                <tr><td>등심</td><td>1++ (8)</td><td>B 도매</td><td class="r mut">+4%</td></tr>
+                <tr class="best"><td>채끝</td><td>1++ (9)</td><td>B 도매</td><td class="r">최저가</td></tr>
+                <tr><td>채끝</td><td>1+</td><td>A 도매</td><td class="r mut">+7%</td></tr>
+                <tr class="best"><td>안심</td><td>1++ (8)</td><td>A 도매</td><td class="r">최저가</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>화면 구성 예시 · 실제 가격 아님</figcaption>
+        </figure>
+      </article>
+
+      <article class="case" id="case-resale">
+        <div class="case-text reveal">
+          <div class="case-ind"><span>중고 거래 판매자 · 매물 상태 자동 점검</span><span class="st">납품·유지보수</span></div>
+          <h3>1,300건 넘는 매물 상태를 시트에 자동으로</h3>
+          <p>구글 시트에 정리된 매물 링크를 하나씩 확인해 판매 중인지, 내려갔는지, 가격이 바뀌었는지를 색으로 표시합니다. 거래 사이트 구조가 바뀌어 멈췄을 때도 원인을 찾아 복구하고 지금까지 유지보수하고 있습니다.</p>
+          <ul class="facts"><li><b class="num">1,322건</b><span>차단 없이 점검</span></li><li><b>더블클릭 실행</b><span>설치 없이 바로 사용</span></li><li><b>유지보수</b><span>사이트 구조 변경 대응</span></li></ul>
+        </div>
+        <figure class="fig reveal">
+          <div class="fig-box">
+            <div class="fig-title"><span>매물 점검 시트</span><em>점검 1,322 / 1,322</em></div>
+            <table class="tbl"><!-- ui-craft-detect-ignore (5행 예시 표, .fig-box가 overflow-x:auto) -->
+              <thead><tr><th>#</th><th>매물 링크</th><th>상태</th></tr></thead>
+              <tbody>
+                <tr><td class="num mut">1</td><td class="link">…/products/2841…</td><td><span class="chip ok">판매 중</span></td></tr>
+                <tr><td class="num mut">2</td><td class="link">…/products/2839…</td><td><span class="chip">판매 완료</span></td></tr>
+                <tr><td class="num mut">3</td><td class="link">…/products/2790…</td><td><span class="chip warn">가격 변경</span></td></tr>
+                <tr><td class="num mut">4</td><td class="link">…/products/2788…</td><td><span class="chip ok">판매 중</span></td></tr>
+                <tr><td class="num mut">5</td><td class="link">…/products/2775…</td><td><span class="chip">삭제됨</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>화면 구성 예시 · 실제 고객 데이터 아님</figcaption>
+        </figure>
+      </article>
+    </div>
+  </div>
 </section>
 
-<footer class="footer"><div class="fi"><span class="fi-logo">CODEBODA</span><span>사업자등록번호 &middot; codeboda.official@gmail.com</span></div></footer>
+<section class="sec" id="services" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>이런 일을 맡기시면 됩니다</h2>
+      <p>모든 업종에 같은 솔루션을 끼워 맞추지 않습니다. 필요한 것만 골라 만들고, 이미 쓰는 엑셀·구글 시트·카카오톡과 연결합니다.</p>
+    </div>
+    <ul class="svc">
+      <li><h3>맞춤 업무 시스템</h3><p>우리 회사 업무 흐름 그대로 동작하는 관리 시스템. 예약, 생산, 주문, 고객을 한곳에서.</p><span class="ex">생산 예약 · 공정 관리 · 주문 · 재고 · 고객 관리</span></li>
+      <li><h3>반복 업무 자동화</h3><p>매일 같은 데이터를 옮기고, 확인하고, 정리하는 일을 프로그램이 대신합니다.</p><span class="ex">사이트 자료 수집 · 엑셀 정리 · 시트 자동 기입</span></li>
+      <li><h3>문의·알림 자동화</h3><p>흩어진 문의를 모아 분류하고, 담당자 배정과 고객 안내를 자동으로.</p><span class="ex">카카오 알림톡 · 문의 분류 · 담당자 배정</span></li>
+      <li><h3>관리자 대시보드</h3><p>흩어진 숫자를 한 화면에서. 누가 무엇을 처리 중인지 바로 보입니다.</p><span class="ex">진행 현황 · 담당자별 처리 · 엑셀 내보내기</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec night" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>처음 상담한 사람이<br>끝까지 함께합니다</h2>
+      <p>기획, 디자인, 개발을 한 팀에서 합니다. 중간에 담당자가 바뀌거나 외부로 넘어가는 일이 없습니다.</p>
+    </div>
+    <ol class="proc">
+      <li><h3>업무 파악</h3><p>지금 일하는 방식을 듣고, 무엇을 시스템에 맡길지 함께 정합니다. 범위와 비용은 이때 확정합니다.</p></li>
+      <li><h3>설계와 개발</h3><p>필요한 기능부터 만들어 중간중간 직접 써보시게 합니다. 매주 진행 상황을 보고드립니다.</p></li>
+      <li><h3>도입과 운영</h3><p>사용 안내서와 함께 넘겨드리고, 실제로 쓰면서 생기는 문제까지 챙깁니다.</p></li>
+    </ol>
+    <div class="roles">
+      <div><b>기획 · 컨설팅</b><span>업무 흐름 분석, 요구사항 정의, 기존 시스템 진단</span></div>
+      <div><b>화면 설계</b><span>현장 직원이 교육 없이 바로 쓰는 화면</span></div>
+      <div><b>개발 · 운영</b><span>웹, 자동화 프로그램, 알림 연동, 배포와 유지보수</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>어떤 일이 반복되는지<br>들려주세요</h2>
+      <p class="lead">정리되지 않아도 괜찮습니다. 지금 쓰는 엑셀이나 화면 캡처가 있으면 이야기가 빨라집니다.</p>
+      <ul class="ways">
+        <li><span>카카오톡</span><a href="https://pf.kakao.com/_lxaxaTX/chat" target="_blank" rel="noopener" onclick="gtag('event','kakao_chat_contact')">코드보다 채널</a></li>
+        <li><span>이메일</span><a href="mailto:codeboda.official@gmail.com">codeboda.official@gmail.com</a></li>
+        <li><span>회신</span><b style="font-weight:600">평일 기준 24시간 안에</b></li>
+      </ul>
+    </div>
+    <form class="form" id="contactForm" novalidate onsubmit="submitForm(event)">
+      <div class="done" id="formSuccess" role="status" aria-live="polite">
+        <h3>문의가 접수되었습니다</h3>
+        <p>평일 기준 24시간 안에 연락드리겠습니다.</p>
+        <button type="button" class="btn btn-line" onclick="resetForm()">추가 문의하기</button>
+      </div>
+      <div class="fg"><label for="fname">이름 또는 회사명</label><input type="text" id="fname" autocomplete="name" required></div>
+      <div class="fg"><label for="fcontact">연락처</label><input type="text" id="fcontact" placeholder="전화번호 또는 이메일" autocomplete="tel" required></div>
+      <div class="fg"><label for="fmsg">어떤 업무를 시스템으로 바꾸고 싶으신가요?</label><textarea id="fmsg" placeholder="예: 매주 두 사이트에서 가격을 확인해 엑셀에 옮기고 있어요."></textarea></div>
+      <p class="f-err" id="ferr" role="alert"></p>
+      <button type="submit" class="btn btn-ink" id="fsub">문의 보내기</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-line">엑셀 붙잡고 있는 그 업무,<br>먼저 이야기해 주세요.</p>
+    <a class="btn btn-kakao" href="https://pf.kakao.com/_lxaxaTX/chat" target="_blank" rel="noopener" onclick="gtag('event','kakao_chat_bottom')">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.88 5.32 4.7 6.73-.15.56-.82 2.95-.85 3.12 0 0-.01.06.03.09.04.02.09.01.09.01.12-.02 3.47-2.28 4.01-2.66.65.09 1.32.14 2.02.14 5.52 0 10-3.58 10-8 0-4.42-4.48-8-10-8z"/></svg>
+      카카오톡으로 상담하기
+    </a>
+    <div class="foot-meta">
+      <span><b>CODEBODA</b> 코드보다</span>
+      <span>사업자등록번호 473-11-03249 · codeboda.official@gmail.com</span>
+    </div>
+  </div>
+</footer>
 
 <script>
-// ── Count-up animation ──
-function countUp(el){
-  const target=parseInt(el.dataset.count);
-  const suffix=el.dataset.suffix||'';
-  const duration=1200;
-  const start=performance.now();
-  function tick(now){
-    const p=Math.min((now-start)/duration,1);
-    const ease=1-Math.pow(1-p,3);
-    el.textContent=Math.round(target*ease)+suffix;
-    if(p<1)requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-}
+// reveal
+var revObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);}});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(function(el){revObs.observe(el);});
 
-// ── Dashboard animations ──
-let dashAnimated=false;
-function animateDashboard(){
-  if(dashAnimated)return;dashAnimated=true;
-  // Count-up stats
-  document.querySelectorAll('#dashboard-section [data-count]').forEach((el,i)=>{
-    setTimeout(()=>countUp(el),i*150);
-  });
-  // Chart bars
-  document.querySelectorAll('#chart .dcbi').forEach((bar,i)=>{
-    setTimeout(()=>{bar.style.height=bar.dataset.h+'%';},i*60);
-  });
-  // Table rows
-  document.querySelectorAll('[data-row]').forEach((row,i)=>{
-    setTimeout(()=>row.classList.add('show'),800+i*200);
-  });
-}
+// GA4 section views
+var seen={};
+var secObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen[e.target.id]){seen[e.target.id]=1;gtag('event','section_view_'+e.target.id);}});},{threshold:0.2});
+document.querySelectorAll('section[id]').forEach(function(s){if(s.id!=='top')secObs.observe(s);});
 
-// ── General count-up for elements outside dashboard ──
-const countEls=document.querySelectorAll('[data-count]:not(#dashboard-section [data-count])');
-const countObs=new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{if(e.isIntersecting){countUp(e.target);countObs.unobserve(e.target);}});
-},{threshold:0.5});
-countEls.forEach(el=>countObs.observe(el));
-
-// ── Dashboard observer ──
-const dashEl=document.getElementById('dashboard-section');
-if(dashEl){
-  const dashObs=new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{if(e.isIntersecting){animateDashboard();dashObs.unobserve(e.target);}});
-  },{threshold:0.3});
-  dashObs.observe(dashEl);
-}
-
-// ── Scroll reveal ──
-const revObs=new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);}});
-},{threshold:0.1});
-document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
-
-// ── Active nav ──
-const sections=document.querySelectorAll('section[id]');
-const navLinks=document.querySelectorAll('.nls a[data-section]');
-window.addEventListener('scroll',()=>{
-  let current='';
-  sections.forEach(s=>{
-    const top=s.offsetTop-100;
-    if(pageYOffset>=top)current=s.id;
-  });
-  navLinks.forEach(a=>{
-    a.classList.toggle('active',a.dataset.section===current);
-  });
-},{passive:true});
-
-// ── Form submit via EmailJS ──
-function submitForm(){
-  var nameVal=document.getElementById('fname').value.trim();
-  var contactVal=document.getElementById('fcontact').value.trim();
-  var msgVal=document.getElementById('fmsg').value.trim();
-  if(!nameVal||!contactVal){
-    alert('이름과 연락처를 입력해주세요.');return;
-  }
-  var btn=document.querySelector('.fsub');
-  btn.textContent='보내는 중...';
-  btn.disabled=true;
-
+// form via EmailJS
+function submitForm(ev){
+  ev.preventDefault();
+  var n=document.getElementById('fname'),c=document.getElementById('fcontact'),m=document.getElementById('fmsg');
+  var err=document.getElementById('ferr'),btn=document.getElementById('fsub');
+  n.setAttribute('aria-invalid',!n.value.trim());c.setAttribute('aria-invalid',!c.value.trim());
+  if(!n.value.trim()||!c.value.trim()){err.textContent='이름과 연락처를 적어주세요.';(n.value.trim()?c:n).focus();return;}
+  err.textContent='';btn.textContent='보내는 중…';btn.disabled=true;
   gtag('event','form_submit');
   emailjs.init('k70ETTZ5JBo0ObAxN');
-  emailjs.send('service_hu5r1iw','template_91nvw1f',{
-    name: nameVal,
-    contact: contactVal,
-    message: msgVal || '(내용 없음)'
-  }).then(function(){
+  emailjs.send('service_hu5r1iw','template_91nvw1f',{name:n.value.trim(),contact:c.value.trim(),message:m.value.trim()||'(내용 없음)'}).then(function(){
     document.getElementById('formSuccess').classList.add('show');
     gtag('event','form_success');
-    btn.textContent='문의 보내기';
-    btn.disabled=false;
-  },function(err){
-    alert('전송 실패: '+JSON.stringify(err)+'\n카카오톡으로 문의해주세요.');
-    btn.textContent='문의 보내기';
-    btn.disabled=false;
+    btn.textContent='문의 보내기';btn.disabled=false;
+  },function(){
+    err.textContent='전송에 실패했습니다. 카카오톡이나 이메일로 문의해 주세요.';
+    btn.textContent='문의 보내기';btn.disabled=false;
   });
 }
-
 function resetForm(){
   document.getElementById('formSuccess').classList.remove('show');
-  document.getElementById('fname').value='';
-  document.getElementById('fcontact').value='';
-  document.getElementById('fmsg').value='';
+  document.getElementById('contactForm').reset();
 }
-
-// ── GA4 Section View Tracking ──
-var sectionIds=['pain','services','cases','process','team','contact'];
-var sectionTracked={};
-var secObs=new IntersectionObserver(function(entries){
-  entries.forEach(function(e){
-    if(e.isIntersecting && !sectionTracked[e.target.id]){
-      sectionTracked[e.target.id]=true;
-      var name=e.target.id;
-      if(e.target.classList.contains('pain'))name='pain';
-      if(e.target.classList.contains('team'))name='team';
-      gtag('event','section_view_'+name);
-    }
-  });
-},{threshold:0.2});
-// sections with id
-document.querySelectorAll('section[id]').forEach(function(s){secObs.observe(s);});
-// sections without id (pain, team) — use class
-document.querySelectorAll('section.pain,section.team').forEach(function(s){
-  if(!s.id)s.id=s.classList.contains('pain')?'pain':'team';
-  secObs.observe(s);
-});
 </script>
 </body>
 </html>
