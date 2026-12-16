@@ -59,6 +59,7 @@ CASES = [
    ('나레이션과 자막', '음성 합성 결과의 타임스탬프로 자막 파일(SRT)을 자동으로 맞춥니다. 조사에서 줄이 끊기지 않게 나누고, 결과물은 컷 순서대로 묶어 내려받습니다.'),
   ]),
  dict(slug='meat', ind='외식', client='고깃집', form='윈도우 프로그램', hue=10,
+  shot_tag='결과 양식', shots=[('meat-result.jpg', '결과 엑셀 · 부위별 기준을 통과한 상품만 kg당 단가 순으로 정리하고, 선호 조건까지 맞으면 ★를 붙입니다 (납품 양식 그대로, 값은 시연용)')],
   title='두 사이트를 오가던 한우 매입 비교를 엑셀 표 하나로',
   short='도매가 비교',
   lead='육류 도매 플랫폼 두 곳에 자동으로 로그인해 상품을 모으고, 사장님이 정한 부위별 기준(등급, 마블링, 성숙도 등)으로 추려 비교표 하나로 정리합니다.',
@@ -73,6 +74,7 @@ CASES = [
    ('설치 없는 실행', '실행 파일 하나로 만들어 매장 PC에서 더블클릭으로 돌아갑니다. 문제가 생기면 오류 기록 파일이 남아 원인을 바로 찾습니다.'),
   ]),
  dict(slug='resale', ind='커머스', client='중고 거래 판매자', form='윈도우 프로그램 · 구글 시트', hue=140,
+  shot_tag='결과 양식', shots=[('resale-sheet.jpg', '점검 후 시트 · J열 링크를 확인해 K열에 상태(내려감은 빨강), M열에 현재가(바뀌면 파랑)를 적습니다 (시트 양식 그대로, 상품은 시연용)')],
   title='1,300건 넘는 매물 상태를 시트에 자동으로',
   short='매물 상태 점검',
   lead='구글 시트에 정리된 매물 링크를 하나씩 확인해 판매 중인지, 내려갔는지, 가격이 바뀌었는지를 색으로 표시합니다. 거래 사이트 구조가 바뀌어 멈췄을 때도 원인을 찾아 복구했습니다.',
@@ -183,7 +185,7 @@ def page(path, title, body, desc, active=''):
 
 def case_card(c, p):
     if c.get('shots'):
-        plate = f'<div class="ccard-plate ccard-shot"><img src="{p}img/{c["shots"][0][0]}" alt="{c["ind"]} 사례 실제 화면" loading="lazy"><span class="ccard-tag">{c["ind"]} · 실제 화면</span></div>'
+        plate = f'<div class="ccard-plate ccard-shot"><img src="{p}img/{c["shots"][0][0]}" alt="{c["ind"]} 사례 {c.get("shot_tag", "실제 화면")}" loading="lazy"><span class="ccard-tag">{c["ind"]} · {c.get("shot_tag", "실제 화면")}</span></div>'
     else:
         plate = f'<div class="ccard-plate"><span class="ccard-ind">{c["ind"]}</span><span class="ccard-form">{c["form"]}</span></div>'
     return f'''<a class="ccard" href="{p}work/{c["slug"]}.html" style="--h:{c["hue"]}">
@@ -284,7 +286,9 @@ def build():
         facts = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in c['facts'])
         shots = ''.join(f'<figure class="shot"><img src="../img/{f}" alt="{escape(cap)}" loading="lazy"><figcaption>{cap}</figcaption></figure>' for f, cap in c.get('shots', []))
         if shots:
-            shots = '<h2 class="shots-h">납품한 시스템의 실제 화면</h2><p class="shots-note">고객 데이터가 아닌 시연용 데이터로 찍었고, 고객사를 알 수 있는 로고와 일부 이름은 가렸습니다.</p>' + shots
+            h, note = (('납품한 프로그램의 결과 양식', '고객 자료 대신 시연용 값을 넣어, 프로그램이 만들어 내는 표를 같은 양식으로 출력했습니다.')
+                       if c.get('shot_tag') else ('납품한 시스템의 실제 화면', '고객 데이터가 아닌 시연용 데이터로 찍었고, 고객사를 알 수 있는 로고와 일부 이름은 가렸습니다.'))
+            shots = f'<h2 class="shots-h">{h}</h2><p class="shots-note">{note}</p>' + shots
         tech = ''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a, b in c['tech'])
         stack = ''.join(f'<li>{s}</li>' for s in c['stack'])
         page(f'work/{c["slug"]}.html', f'{c["ind"]} 사례 · {c["short"]} — CODEBODA', f'''
