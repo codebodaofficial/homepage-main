@@ -17,6 +17,11 @@ JOBS = [
     ('ad-video', os.path.join(AD, 'g_video.png'), (0, 115, 2800, 1300), []),
     ('ad-subtitle', os.path.join(AD, 'g_subtitle.png'), (0, 99, 2400, 1500), []),
 ]
+# 연락처 마스킹 통일: 가려진 칸(2행)을 가려지지 않은 행 위에 복사 (원본 y 중심)
+MASK_SRC = (565, 670, 740, 700)
+MASK_ROWS = {'ins-inquiries': [631, 963, 1019, 1074, 1129]}
+# 잘라낼 가로 띠 (원본 y0, y1): 규칙 화면의 '발주자 확정 전 제안 초안' 안내 배너 — 개발 중 화면 문구라 납품 사례와 어긋남
+CUT_ROWS = {'ins-rules': (221, 314)}
 
 
 def run():
@@ -25,6 +30,15 @@ def run():
         im = Image.open(src).convert('RGB')
         for b in blurs:
             im.paste(im.crop(b).filter(ImageFilter.GaussianBlur(14)), b[:2])
+        if name in MASK_ROWS:
+            cell = im.crop(MASK_SRC)
+            for cy in MASK_ROWS[name]:
+                im.paste(cell, (MASK_SRC[0], cy - 15))
+        if name in CUT_ROWS:
+            y0, y1 = CUT_ROWS[name]
+            top, rest = im.crop((0, 0, im.width, y0)), im.crop((0, y1, im.width, im.height))
+            im = Image.new('RGB', (im.width, top.height + rest.height)); im.paste(top, (0, 0)); im.paste(rest, (0, y0))
+            box = (box[0], box[1], box[2], min(box[3], im.height))
         im = im.crop(box)
         im.thumbnail((1600, 1600))
         im.save(os.path.join(OUT, name + '.jpg'), quality=82, optimize=True)

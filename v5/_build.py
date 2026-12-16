@@ -35,11 +35,11 @@ CASES = [
   lead='전화, 문자, 카카오톡으로 대표 한 사람에게 몰리던 문의를 유형별로 자동 분류하고, 규칙에 따라 설계사에게 배정합니다. 설계사와 고객 모두에게 알림톡이 가고, 진행 상황은 대시보드에서 봅니다.',
   before='모든 문의가 대표 한 사람에게 몰려, 직접 읽고 분류해 설계사에게 다시 전달했습니다.',
   after='접수 즉시 유형이 나뉘고 규칙대로 배정되며, 응답이 없으면 다른 설계사에게 자동으로 넘어갑니다.',
-  facts=[('5개 유형', '문의 자동 분류'), ('규칙 배정', '자격·지역·수락률 반영'), ('양방향 안내', '설계사·고객 알림톡')],
+  facts=[('하루 약 100건', '전 채널 문의 합계'), ('5개 유형', '문의 자동 분류'), ('9개 항목', '배정 점수 가중치')],
   stack=['Next.js', 'Supabase(RLS)', 'Google Apps Script', '카카오 i 오픈빌더', '알림톡 API', 'Vercel'],
   tech=[
    ('채널별 접수 통합', '카카오톡은 챗봇에서 문의 유형을 고르게 하고, 신청서는 Apps Script가 접수 API로 보냅니다. 같은 연락처가 1시간 안에 다시 넣은 문의는 중복으로 걸러냅니다.'),
-   ('배정 규칙', '설계사의 자격·지역·수락률에 가중치를 매겨 점수가 높은 사람에게 배정합니다. 정해진 시간 안에 응답이 없거나 거절하면 직전 담당을 빼고 다시 배정합니다.'),
+   ('배정 규칙', '체결률·전문성·응답속도 같은 항목에 관리자가 가중치를 정하고, 지역·전문분야 조건을 맞춘 설계사 중 점수가 높은 사람에게 배정합니다. 정해진 시간 안에 응답이 없거나 거절하면 직전 담당을 빼고 다시 배정합니다.'),
    ('개인정보 접근 제한', 'DB 행 단위 보안(RLS)으로 설계사는 자기에게 배정된 문의만 볼 수 있습니다. 관리자만 전체를 봅니다.'),
    ('양방향 알림톡', '배정되는 순간 설계사와 고객 모두에게 알림톡을 보냅니다. 고정 IP 중계 서버를 거쳐 발송하고, 성공·실패를 모두 기록합니다.'),
   ]),
@@ -106,15 +106,16 @@ PRINCIPLES = [
 
 # 확인 가능한 등록 사항 (2026-05 기준 보유, 대표님 게시 승인 필요)
 REGISTRY = [
- ('사업자등록', '473-11-03249', '국세청 홈택스 사업자 상태 조회'),
- ('소프트웨어사업자 신고', '컴퓨터관련서비스 · 패키지 소프트웨어 개발', '소프트웨어산업협회 사업자 조회'),
- ('나라장터 조달업체 등록', '공공기관 입찰 참가 자격', '조달청 나라장터'),
- ('중소기업확인서', '소기업(소상공인)', '중소벤처기업부 중소기업현황정보시스템'),
+ ('사업자등록', '473-11-03249', '국세청 홈택스 사업자 상태 조회', 'https://hometax.go.kr'),
+ ('소프트웨어사업자 신고', '컴퓨터관련서비스 · 패키지 소프트웨어 개발', '소프트웨어산업협회 사업자 조회', 'https://www.sw.or.kr'),
+ ('나라장터 조달업체 등록', '공공기관 입찰 참가 자격', '조달청 나라장터', 'https://www.g2b.go.kr'),
+ ('중소기업확인서', '소기업(소상공인)', '중소벤처기업부 중소기업현황정보시스템', 'https://sminfo.mss.go.kr'),
 ]
 
 
-def tbd(v, label):
-    return escape(v) if v else f'<span class="tbd">{label} 확인 필요</span>'
+def row(v, fmt):
+    """값이 정해진 항목만 출력. 미확정(None)은 공개 페이지에서 줄째 숨긴다."""
+    return fmt.format(escape(v)) if v else ''
 
 
 def page(path, title, body, desc, active=''):
@@ -162,9 +163,9 @@ def page(path, title, body, desc, active=''):
     <div class="foot-grid">
       <dl class="foot-info">
         <div><dt>상호</dt><dd>코드보다</dd></div>
-        <div><dt>대표</dt><dd>{tbd(TBD_CEO, '대표자명')}</dd></div>
+        {row(TBD_CEO, '<div><dt>대표</dt><dd>{}</dd></div>')}
         <div><dt>사업자등록번호</dt><dd>473-11-03249</dd></div>
-        <div><dt>주소</dt><dd>{tbd(TBD_ADDR, '주소')}</dd></div>
+        {row(TBD_ADDR, '<div><dt>주소</dt><dd>{}</dd></div>')}
         <div><dt>이메일</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
       </dl>
       <nav class="foot-links" aria-label="하단">
@@ -207,27 +208,28 @@ def build():
     # 홈
     cards = ''.join(case_card(c, '') for c in CASES[:3])
     svc = ''.join(f'<li><h3>{n}</h3><p>{d}</p></li>' for n, d, _, _ in SERVICES)
-    reg = ''.join(f'<li><span>{a}</span><b>{b}</b></li>' for a, b, _ in REGISTRY)
+    reg = ''.join(f'<li><span>{a}</span><b>{b}</b><a href="{u}" target="_blank" rel="noopener">{c}</a></li>' for a, b, c, u in REGISTRY)
     page('index.html', 'CODEBODA — 업무 시스템 개발', f'''
 <section class="marquee">
   <div class="wrap">
-    <h1>일하는 방식을<br>시스템으로 만듭니다</h1>
-    <p class="marquee-meta"><span>코드보다</span><span>업무 시스템 · 자동화 개발</span></p>
+    <h1>손으로 하던 일을<br>시스템으로 바꿉니다</h1>
+    <p class="marquee-sub">코드보다는 생산 일정, 문의 배정, 가격 비교처럼 매일 반복되는 업무를 그 회사 방식대로 맞춤 시스템으로 만드는 소프트웨어 개발사입니다.</p>
+    <div class="marquee-act"><a class="btn btn-paper" href="contact.html">프로젝트 문의하기</a><a class="btn btn-ghost" href="work/">납품 사례 보기</a></div>
   </div>
 </section>
 <section class="proof">
   <div class="wrap">
     <div class="proof-grid">
       <figure><img src="img/ins-inquiries.jpg" alt="보험 상담 문의 통합 조회 화면"><figcaption>보험 · 문의 통합 조회</figcaption></figure>
-      <figure><img src="img/ad-cuts.jpg" alt="광고 소재 제작 도구의 컷 이미지 화면"><figcaption>광고 · 컷 이미지 제작</figcaption></figure>
+      <figure><img src="img/ins-rules.jpg" alt="보험 문의 자동 배정 규칙 설정 화면"><figcaption>보험 · 자동 배정 규칙</figcaption></figure>
     </div>
     <p class="proof-note">납품한 시스템의 실제 화면입니다. 시연용 데이터로 찍었고 고객사 로고는 가렸습니다.</p>
   </div>
 </section>
 <section class="intro">
   <div class="wrap intro-in">
-    <p class="intro-lead">코드보다는 중소기업과 소상공인의 반복 업무를, 그 회사가 일하는 방식 그대로 맞춤 시스템으로 바꾸는 소프트웨어 개발사입니다.</p>
-    <div class="intro-side"><p>칠판 달력, 엑셀 장부, 하루 종일 울리는 문의. 지금 쓰는 방식을 먼저 듣고, 바꿀 부분만 정확히 만듭니다. 기획과 개발, 인계와 유지보수까지 직접 맡습니다.</p><a class="tlink" href="company.html">회사 소개</a></div>
+    <p class="intro-lead">칠판 달력, 엑셀 장부, 하루 종일 울리는 문의. 지금 쓰는 방식을 먼저 듣고, 바꿀 부분만 만듭니다.</p>
+    <div class="intro-side"><p>기획과 개발, 인계와 유지보수까지 직접 맡습니다. 운영 서버와 데이터는 처음부터 고객 명의 계정에 둡니다. 우리가 없어도 시스템은 고객의 것입니다.</p><a class="tlink" href="company.html">회사 소개</a></div>
   </div>
 </section>
 <section class="sec">
@@ -276,7 +278,7 @@ def build():
 <section class="phead"><div class="wrap"><h1>납품 사례</h1><p>{len(CASES)}개 업종, {len(CASES)}개 시스템. 고객사 이름은 계약상 밝히지 않고, 업종과 만든 방식은 그대로 공개합니다.</p></div></section>
 <section class="sec"><div class="wrap">
   <div class="filters" role="group" aria-label="업종 필터">{filt}</div>
-  <div class="cgrid cgrid-all" id="cgrid">{allcards}</div>
+  <div class="cgrid cgrid-all" id="cgrid">{allcards}<a class="ccard ccard-ask" href="../contact.html"><h3>우리 업무도 시스템이 될까요?</h3><p>지금 손으로 하는 일을 적어 보내 주시면, 시스템으로 바꿀 수 있는지부터 답해 드립니다.</p><p class="ccard-more">문의하기</p></a></div>
 </div></section>
 {cta_band('../')}''', '제조, 보험, 광고, 외식, 커머스 업종에 납품한 업무 시스템 사례.', 'work')
 
@@ -284,7 +286,7 @@ def build():
     for i, c in enumerate(CASES):
         nxt = CASES[(i + 1) % len(CASES)]
         facts = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in c['facts'])
-        shots = ''.join(f'<figure class="shot"><img src="../img/{f}" alt="{escape(cap)}" loading="lazy"><figcaption>{cap}</figcaption></figure>' for f, cap in c.get('shots', []))
+        shots = ''.join(f'<figure class="shot"><a href="../img/{f}" target="_blank" rel="noopener"><img src="../img/{f}" alt="{escape(cap)}" loading="lazy"></a><figcaption>{cap}</figcaption></figure>' for f, cap in c.get('shots', []))
         if shots:
             h, note = (('납품한 프로그램의 결과 양식', '고객 자료 대신 시연용 값을 넣어, 프로그램이 만들어 내는 표를 같은 양식으로 출력했습니다.')
                        if c.get('shot_tag') else ('납품한 시스템의 실제 화면', '고객 데이터가 아닌 시연용 데이터로 찍었고, 고객사를 알 수 있는 로고와 일부 이름은 가렸습니다.'))
@@ -319,7 +321,7 @@ def build():
   <h3 class="stack-h">사용 기술</h3>
   <ul class="stack">{stack}</ul>
 </div></section>
-<section class="sec"><div class="wrap">
+<section class="sec sec-next"><div class="wrap">
   <a class="next" href="{nxt["slug"]}.html"><span>다음 사례 · {nxt["ind"]}</span>{nxt["title"]}</a>
 </div></section>
 </article>
@@ -327,7 +329,7 @@ def build():
 
     # 회사 소개
     pr = ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in PRINCIPLES)
-    regrows = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a, b, c in REGISTRY)
+    regrows = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td><a href="{u}" target="_blank" rel="noopener">{c}</a></td></tr>' for a, b, c, u in REGISTRY)
     page('company.html', '회사 소개 — CODEBODA', f'''
 <section class="phead"><div class="wrap"><h1>회사 소개</h1><p>코드보다는 반복되는 업무를 그 회사에 맞는 시스템으로 바꾸는 소프트웨어 개발사입니다.</p></div></section>
 <section class="sec"><div class="wrap intro-in">
@@ -343,9 +345,9 @@ def build():
   <table class="info"><!-- ui-craft-detect-ignore -->
     <tbody>
       <tr><th scope="row">상호</th><td colspan="2">코드보다 (CODEBODA)</td></tr>
-      <tr><th scope="row">대표</th><td colspan="2">{tbd(TBD_CEO, '대표자명')}</td></tr>
-      <tr><th scope="row">설립</th><td colspan="2">{tbd(TBD_FOUNDED, '설립 연월')}</td></tr>
-      <tr><th scope="row">소재지</th><td colspan="2">{tbd(TBD_ADDR, '주소')}</td></tr>
+      {row(TBD_CEO, '<tr><th scope="row">대표</th><td colspan="2">{}</td></tr>')}
+      {row(TBD_FOUNDED, '<tr><th scope="row">설립</th><td colspan="2">{}</td></tr>')}
+      {row(TBD_ADDR, '<tr><th scope="row">소재지</th><td colspan="2">{}</td></tr>')}
       {regrows}
     </tbody>
   </table>
@@ -368,9 +370,10 @@ def build():
       <p>평일 기준 24시간 안에 연락드리겠습니다.</p>
       <button type="button" class="btn btn-line" id="fagain">추가 문의하기</button>
     </div>
-    <div class="fg"><label for="fname">이름 또는 회사명</label><input type="text" id="fname" autocomplete="name" required></div>
-    <div class="fg"><label for="fcontact">연락처</label><input type="text" id="fcontact" placeholder="전화번호 또는 이메일" autocomplete="tel" required></div>
+    <div class="fg"><label for="fname">이름 또는 회사명<span class="req" aria-hidden="true">*</span></label><input type="text" id="fname" autocomplete="name" required></div>
+    <div class="fg"><label for="fcontact">연락처<span class="req" aria-hidden="true">*</span></label><input type="text" id="fcontact" placeholder="전화번호 또는 이메일" autocomplete="tel" required></div>
     <div class="fg"><label for="fmsg">어떤 업무를 시스템으로 바꾸고 싶으신가요?</label><textarea id="fmsg" placeholder="예: 매주 두 사이트에서 가격을 확인해 엑셀에 옮기고 있어요."></textarea></div>
+    <p class="f-note">개인정보 수집·이용 안내 · 항목: 이름, 연락처 · 목적: 문의 회신 · 보관: 상담 종료 후 1년. 동의하지 않으시면 카카오톡 채널이나 이메일로 문의하실 수 있습니다.</p>
     <p class="f-err" id="ferr" role="alert"></p>
     <button type="submit" class="btn btn-ink" id="fsub">문의 보내기</button>
   </form>
