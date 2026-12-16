@@ -15,6 +15,8 @@ TBD_FOUNDED = None  # 예: '2026년 5월'
 
 CASES = [
  dict(slug='erp', ind='제조', client='콜드브루 추출 제조사', form='웹 시스템', hue=55,
+  shot_note='운영 데이터를 빼고 빈 상태로 찍었고, 고객사 로고가 있는 메뉴 영역은 잘라냈습니다.',
+  shots=[('erp-booking.jpg', '고객사 예약 캘린더 · 생산할 용량을 고르면 그 용량을 처리할 수 있는 추출기가 남은 날만 예약할 수 있습니다'), ('erp-admin.jpg', '관리자 생산 캘린더 · 기기별로 걸러 보고, 대기·생산 중·완료·휴무 상태를 한 달 단위로 봅니다')],
   title='칠판 달력으로 돌리던 생산 일정을 하나의 시스템으로',
   short='생산 예약과 공정 관리',
   lead='고객사가 원두를 맡기면 소형·중형·대형 추출기에 나눠 생산합니다. 칠판에 적던 일정을 온라인 예약으로 받고, 추출기 용량에 맞춰 배정하고, 공정 상태를 고객사가 직접 확인하게 했습니다.',
@@ -186,12 +188,12 @@ def page(path, title, body, desc, active=''):
 
 def case_card(c, p):
     if c.get('shots'):
-        plate = f'<div class="ccard-plate ccard-shot"><img src="{p}img/{c["shots"][0][0]}" alt="{c["ind"]} 사례 {c.get("shot_tag", "실제 화면")}" loading="lazy"><span class="ccard-tag">{c["ind"]} · {c.get("shot_tag", "실제 화면")}</span></div>'
+        plate = f'<div class="ccard-plate ccard-shot"><img src="{p}img/{c["shots"][0][0]}" alt="{c["ind"]} 사례 {c.get("shot_tag", "실제 화면")}" loading="lazy"></div>'
     else:
         plate = f'<div class="ccard-plate"><span class="ccard-ind">{c["ind"]}</span><span class="ccard-form">{c["form"]}</span></div>'
     return f'''<a class="ccard" href="{p}work/{c["slug"]}.html" style="--h:{c["hue"]}">
   {plate}
-  <div class="ccard-body"><p class="ccard-client">{c["client"]}</p><h3>{c["title"]}</h3><p class="ccard-more">사례 보기</p></div>
+  <div class="ccard-body"><p class="ccard-client"><b>{c["ind"]}</b> · {c["client"]}</p><h3>{c["title"]}</h3><p class="ccard-more">사례 보기</p></div>
 </a>'''
 
 
@@ -206,7 +208,7 @@ def cta_band(p):
 
 def build():
     # 홈
-    cards = ''.join(case_card(c, '') for c in CASES[:3])
+    cards = ''.join(case_card(c, '') for c in CASES if c['slug'] in ('erp', 'ins', 'meat'))
     svc = ''.join(f'<li><h3>{n}</h3><p>{d}</p></li>' for n, d, _, _ in SERVICES)
     reg = ''.join(f'<li><span>{a}</span><b>{b}</b><a href="{u}" target="_blank" rel="noopener">{c}</a></li>' for a, b, c, u in REGISTRY)
     page('index.html', 'CODEBODA — 업무 시스템 개발', f'''
@@ -289,7 +291,7 @@ def build():
         shots = ''.join(f'<figure class="shot"><a href="../img/{f}" target="_blank" rel="noopener"><img src="../img/{f}" alt="{escape(cap)}" loading="lazy"></a><figcaption>{cap}</figcaption></figure>' for f, cap in c.get('shots', []))
         if shots:
             h, note = (('납품한 프로그램의 결과 양식', '고객 자료 대신 시연용 값을 넣어, 프로그램이 만들어 내는 표를 같은 양식으로 출력했습니다.')
-                       if c.get('shot_tag') else ('납품한 시스템의 실제 화면', '고객 데이터가 아닌 시연용 데이터로 찍었고, 고객사를 알 수 있는 로고와 일부 이름은 가렸습니다.'))
+                       if c.get('shot_tag') else ('납품한 시스템의 실제 화면', c.get('shot_note', '고객 데이터가 아닌 시연용 데이터로 찍었고, 고객사를 알 수 있는 로고와 일부 이름은 가렸습니다.')))
             shots = f'<h2 class="shots-h">{h}</h2><p class="shots-note">{note}</p>' + shots
         tech = ''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a, b in c['tech'])
         stack = ''.join(f'<li>{s}</li>' for s in c['stack'])

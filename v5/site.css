@@ -95,6 +95,7 @@ a{color:inherit;}
 .sec-head h2,.reg h2{font-size:var(--text-3xl);font-weight:400;}
 .phead{padding:var(--space-3xl) 0 var(--space-2xl);}
 .phead h1{font-weight:400;font-size:clamp(2.5rem,1.6rem + 3.4vw,4.5rem);letter-spacing:-0.04em;}
+.phead+.sec{border-top:0;padding-top:0;}
 .phead p{margin-top:var(--space-md);max-width:38em;color:var(--color-ink-2);font-size:var(--text-lg);line-height:1.65;}
 
 .svc-list{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-lg);}
@@ -112,13 +113,14 @@ a{color:inherit;}
 .ccard-ask p{color:var(--color-ink-2);font-size:var(--text-sm);}
 .ccard-ask .ccard-more{margin-top:var(--space-xs);padding-top:0;}
 .ccard-plate{aspect-ratio:16/10;background:var(--color-deep);color:var(--color-deep-ink);padding:var(--space-lg);display:flex;flex-direction:column;justify-content:space-between;}
-.ccard-shot{padding:0;background:var(--color-paper-2);position:relative;}
-.ccard-shot img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block;}
+.ccard-shot{padding:var(--space-lg) var(--space-lg) 0;background:var(--color-paper-2);border-bottom:1px solid var(--color-rule);overflow:hidden;}
+.ccard-shot img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block;border:1px solid var(--color-rule);border-bottom:0;border-radius:var(--radius-sm) var(--radius-sm) 0 0;box-shadow:0 12px 28px -18px oklch(20% 0.02 170 / 0.35);}
 .ccard-tag{position:absolute;right:var(--space-sm);top:var(--space-sm);background:var(--color-ink);color:var(--color-paper);font-size:var(--text-2xs);font-weight:650;padding:4px 10px;border-radius:100px;}
 .ccard-ind{font-size:clamp(2.2rem,1.4rem + 2.4vw,3.2rem);font-weight:300;letter-spacing:-0.04em;line-height:1;}
 .ccard-form{font-size:var(--text-xs);font-weight:600;color:var(--color-deep-ink-2);}
 .ccard-body{padding:var(--space-lg);display:flex;flex-direction:column;flex:1;}
-.ccard-client{font-size:var(--text-xs);color:var(--color-ink-3);font-weight:600;}
+.ccard-client{font-size:var(--text-xs);color:var(--color-ink-3);font-weight:500;}
+.ccard-client b{color:var(--color-ink);font-weight:700;}
 .ccard h3{margin-top:var(--space-2xs);font-size:var(--text-lg);font-weight:600;line-height:1.45;}
 .ccard-more{margin-top:auto;padding-top:var(--space-lg);font-size:var(--text-sm);font-weight:600;}
 .ccard-more::after{content:" →";}
