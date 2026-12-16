@@ -239,7 +239,7 @@ def build():
     # 홈
     crows = ''.join(
         f'<li><a class="crow" href="work/{c["slug"]}.html"><span class="crow-ind">{c["ind"]}</span><span class="crow-client">{c["client"]}</span>'
-        f'<b class="crow-title">{c["title"]}</b><span class="crow-stack">{" · ".join(c["stack"][:3])}</span></a></li>' for c in CASES)
+        f'<b class="crow-title">{c["title"]}</b><span class="crow-stack">{" · ".join(c["stack"][:2])}</span></a></li>' for c in CASES)
     proc = ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in PROCESS)
     svc = ''.join(f'<li><a href="services.html#svc-{k}"><h3>{n}</h3><p>{d}</p><span>{" · ".join(items)}</span></a></li>' for k, (n, d, items, _) in enumerate(SERVICES, 1))
     reg = ''.join(f'<li>{a} <b>{b}</b> <a href="{u}" target="_blank" rel="noopener" title="{c}">조회</a></li>' for a, b, c, u in REGISTRY)
