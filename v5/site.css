@@ -1,22 +1,26 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4
  * macrostructure: Marquee Hero (home) + Portfolio Grid (work) · multi-page company site
  * tone: austere corporate · genre: modern-minimal · theme: custom (vibe: "evergreen ledger, white paper, hairline rules")
- * paper oklch(99.2% 0.002 165) · ink oklch(20% 0.015 170) · deep oklch(25% 0.04 168) · Pretendard only
+ * brand: navy #13294B (deep) + amber #D97706 (CTA only) — ui-ux-pro-max "authority navy + trust gold" · Pretendard only
  * nav: N1b (always-solid, 3 centre links) · footer: Ft1 mast-headed · enrichment: none (typography + tinted plates)
  * axes: light / grotesk-sans(Pretendard, light display) / cool-green — differs from v4 on accent hue
  */
 :root{
-  --color-paper:oklch(99.2% 0.002 165);
-  --color-paper-2:oklch(96.6% 0.006 165);
-  --color-ink:oklch(20% 0.015 170);
-  --color-ink-2:oklch(42% 0.012 170);
-  --color-ink-3:oklch(56% 0.01 170);
-  --color-rule:oklch(88% 0.008 165);
-  --color-deep:oklch(25% 0.04 168);
-  --color-deep-ink:oklch(96% 0.01 165);
-  --color-deep-ink-2:oklch(78% 0.02 165);
-  --color-deep-rule:oklch(36% 0.035 168);
-  --color-accent:oklch(52% 0.1 165);
+  --color-paper:oklch(99% 0.003 255);
+  --color-paper-2:oklch(96.6% 0.006 255);
+  --color-ink:oklch(21% 0.035 262);
+  --color-ink-2:oklch(42% 0.03 260);
+  --color-ink-3:oklch(54% 0.025 258);
+  --color-rule:oklch(90% 0.01 255);
+  --color-deep:oklch(29% 0.07 258);
+  --color-deep-ink:oklch(97% 0.008 255);
+  --color-deep-ink-2:oklch(80% 0.03 255);
+  --color-deep-rule:oklch(40% 0.06 258);
+  --color-accent:oklch(53% 0.13 55);
+  --color-cta:oklch(68% 0.16 62);
+  --color-cta-hover:oklch(74% 0.15 70);
+  --color-on-cta:oklch(21% 0.035 262);
+  --color-shadow:oklch(21% 0.04 262 / 0.4);
   --color-focus:oklch(55% 0.14 250);
   --color-err:oklch(52% 0.18 28);
   --color-tbd:oklch(93% 0.08 95);
@@ -45,11 +49,11 @@ a{color:inherit;}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:var(--text-sm);font-weight:650;text-decoration:none;white-space:nowrap;border-radius:100px;padding:0.9rem 1.6rem;border:1px solid transparent;cursor:pointer;transition:background-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out);}
 .btn-sm{padding:0.55rem 1.1rem;font-size:var(--text-xs);}
-.btn-ink{background:var(--color-deep);color:var(--color-deep-ink);}
-.btn-ink:hover{background:var(--color-ink);}
+.btn-ink{background:var(--color-cta);color:var(--color-on-cta);}
+.btn-ink:hover{background:var(--color-cta-hover);}
 .btn-ink:disabled{opacity:0.6;cursor:progress;}
-.btn-paper{background:var(--color-paper);color:var(--color-ink);}
-.btn-paper:hover{background:var(--color-paper-2);}
+.btn-paper{background:var(--color-cta);color:var(--color-on-cta);}
+.btn-paper:hover{background:var(--color-cta-hover);}
 .btn-line{background:transparent;border-color:var(--color-ink);color:var(--color-ink);}
 .btn-line:hover{background:var(--color-ink);color:var(--color-paper);}
 .tlink{font-size:var(--text-sm);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;white-space:nowrap;}
@@ -77,7 +81,7 @@ a{color:inherit;}
 /* proof — real screens under the hero */
 .proof{background:linear-gradient(var(--color-deep) 0 38%,var(--color-paper) 38%);padding-bottom:var(--space-xl);}
 .proof-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--space-lg);align-items:start;}
-.proof figure img{display:block;width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--color-rule);box-shadow:0 30px 60px -30px oklch(20% 0.02 170 / 0.45);}
+.proof figure img{display:block;width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--color-rule);box-shadow:0 30px 60px -30px var(--color-shadow);}
 .proof figure:nth-child(2){margin-top:var(--space-2xl);}
 .proof figcaption{margin-top:var(--space-xs);font-size:var(--text-xs);color:var(--color-ink-3);font-weight:600;}
 .proof-note{margin-top:var(--space-md);font-size:var(--text-xs);color:var(--color-ink-3);}
@@ -114,7 +118,7 @@ a{color:inherit;}
 .ccard-ask .ccard-more{margin-top:var(--space-xs);padding-top:0;}
 .ccard-plate{aspect-ratio:16/10;background:var(--color-deep);color:var(--color-deep-ink);padding:var(--space-lg);display:flex;flex-direction:column;justify-content:space-between;}
 .ccard-shot{padding:var(--space-lg) var(--space-lg) 0;background:var(--color-paper-2);border-bottom:1px solid var(--color-rule);overflow:hidden;}
-.ccard-shot img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block;border:1px solid var(--color-rule);border-bottom:0;border-radius:var(--radius-sm) var(--radius-sm) 0 0;box-shadow:0 12px 28px -18px oklch(20% 0.02 170 / 0.35);}
+.ccard-shot img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block;border:1px solid var(--color-rule);border-bottom:0;border-radius:var(--radius-sm) var(--radius-sm) 0 0;box-shadow:0 12px 28px -18px var(--color-shadow);}
 .ccard-tag{position:absolute;right:var(--space-sm);top:var(--space-sm);background:var(--color-ink);color:var(--color-paper);font-size:var(--text-2xs);font-weight:650;padding:4px 10px;border-radius:100px;}
 .ccard-ind{font-size:clamp(2.2rem,1.4rem + 2.4vw,3.2rem);font-weight:300;letter-spacing:-0.04em;line-height:1;}
 .ccard-form{font-size:var(--text-xs);font-weight:600;color:var(--color-deep-ink-2);}
