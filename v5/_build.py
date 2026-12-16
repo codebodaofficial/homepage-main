@@ -144,6 +144,12 @@ def sub_head(p, sec, title, desc, tabs=()):
 </div>{lnb}</section>'''
 
 
+def wh(f):
+    from PIL import Image
+    w, h = Image.open(os.path.join(ROOT, 'img', f)).size
+    return f'width="{w}" height="{h}"'
+
+
 def row(v, fmt):
     """값이 정해진 항목만 출력. 미확정(None)은 공개 페이지에서 줄째 숨긴다."""
     return fmt.format(escape(v)) if v else ''
@@ -157,9 +163,6 @@ def page(path, title, body, desc, active=''):
         f'<div class="nav-item"><a class="nav-top" href="{p}{href}"{cur if key == active else ""}>{name}</a>'
         f'<div class="nav-sub">{"".join(f'<a href="{p}{h}">{n}</a>' for n, h in subs)}</div></div>'
         for key, name, href, subs in menu())
-    sitemap = ''.join(
-        f'<div><a class="foot-h" href="{p}{href}">{name}</a>{"".join(f'<a href="{p}{h}">{n}</a>' for n, h in subs)}</div>'
-        for _, name, href, subs in menu())
     html = f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -191,19 +194,11 @@ def page(path, title, body, desc, active=''):
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-co">
-      <p class="foot-word">CODEBODA</p>
-      <dl class="foot-info">
-        <div><dt>상호</dt><dd>코드보다</dd></div>
-        {row(TBD_CEO, '<div><dt>대표</dt><dd>{}</dd></div>')}
-        <div><dt>사업자등록번호</dt><dd>473-11-03249</dd></div>
-        {row(TBD_ADDR, '<div><dt>주소</dt><dd>{}</dd></div>')}
-        <div><dt>이메일</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
-      </dl>
-      </div>
-      <nav class="foot-map" aria-label="사이트맵">{sitemap}<div><a class="foot-h" href="{p}contact.html">문의</a><a href="{p}contact.html">프로젝트 문의</a><a href="{KAKAO}" target="_blank" rel="noopener">카카오톡 상담</a></div></nav>
+    <div class="foot-top">
+      <a class="foot-word" href="{p}index.html">CODEBODA</a>
+      <nav class="foot-links" aria-label="하단"><a href="{p}services.html">서비스</a><a href="{p}work/">납품 사례</a><a href="{p}company.html">회사 소개</a><a href="{p}contact.html">문의</a></nav>
     </div>
+    <p class="foot-colo"><span>상호 코드보다</span>{row(TBD_CEO, '<span>대표 {}</span>')}<span>사업자등록번호 473-11-03249</span>{row(TBD_ADDR, '<span>{}</span>')}<span>이메일 <a href="mailto:{EMAIL}">{EMAIL}</a></span></p>
     <p class="foot-copy">© 2026 CODEBODA</p>
   </div>
 </footer>
@@ -218,20 +213,24 @@ def page(path, title, body, desc, active=''):
 
 def case_card(c, p):
     if c.get('shots'):
-        plate = f'<div class="ccard-plate ccard-shot"><img src="{p}img/{c["shots"][0][0]}" alt="{c["ind"]} 사례 {c.get("shot_tag", "실제 화면")}" loading="lazy"></div>'
+        plate = f'<div class="ccard-plate ccard-shot"><img src="{p}img/{c["shots"][0][0]}" {wh(c["shots"][0][0])} alt="{c["ind"]} 사례 {c.get("shot_tag", "실제 화면")}" loading="lazy"></div>'
     else:
         plate = f'<div class="ccard-plate"><span class="ccard-ind">{c["ind"]}</span><span class="ccard-form">{c["form"]}</span></div>'
     return f'''<a class="ccard" href="{p}work/{c["slug"]}.html" style="--h:{c["hue"]}">
   {plate}
-  <div class="ccard-body"><p class="ccard-client"><b>{c["ind"]}</b> · {c["client"]}</p><h3>{c["title"]}</h3><p class="ccard-more">사례 보기</p></div>
+  <div class="ccard-body"><p class="ccard-client"><b>{c["ind"]}</b> · {c["client"]}</p><h2>{c["title"]}</h2><p class="ccard-more">사례 보기</p></div>
 </a>'''
 
 
 def cta_band(p):
     return f'''<section class="band">
   <div class="wrap band-in">
-    <h2>엑셀 붙잡고 있는 그 업무, 먼저 이야기해 주세요</h2>
-    <div class="band-act"><a class="btn btn-paper" href="{p}contact.html">프로젝트 문의하기</a><p>초기 상담은 무료입니다. 평일 기준 24시간 안에 회신드립니다.</p></div>
+    <div><h2>프로젝트 문의</h2><p class="band-lead">바꾸고 싶은 업무 하나만 적어 주셔도 됩니다. 초기 상담은 무료이고, 평일 기준 24시간 안에 회신드립니다.</p></div>
+    <ul class="band-ways">
+      <li><span>문의 양식</span><a class="btn btn-paper" href="{p}contact.html">문의 남기기</a></li>
+      <li><span>카카오톡</span><a href="{KAKAO}" target="_blank" rel="noopener">코드보다 채널 상담</a></li>
+      <li><span>이메일</span><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+    </ul>
   </div>
 </section>'''
 
@@ -242,8 +241,8 @@ def build():
         f'<li><a class="crow" href="work/{c["slug"]}.html"><span class="crow-ind">{c["ind"]}</span><span class="crow-client">{c["client"]}</span>'
         f'<b class="crow-title">{c["title"]}</b><span class="crow-stack">{" · ".join(c["stack"][:3])}</span></a></li>' for c in CASES)
     proc = ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in PROCESS)
-    svc = ''.join(f'<li><h3>{n}</h3><p>{d}</p></li>' for n, d, _, _ in SERVICES)
-    reg = ''.join(f'<li><span>{a}</span><b>{b}</b><a href="{u}" target="_blank" rel="noopener">{c}</a></li>' for a, b, c, u in REGISTRY)
+    svc = ''.join(f'<li><a href="services.html#svc-{k}"><h3>{n}</h3><p>{d}</p><span>{" · ".join(items)}</span></a></li>' for k, (n, d, items, _) in enumerate(SERVICES, 1))
+    reg = ''.join(f'<li>{a} <b>{b}</b> <a href="{u}" target="_blank" rel="noopener" title="{c}">조회</a></li>' for a, b, c, u in REGISTRY)
     page('index.html', 'CODEBODA — 업무 시스템 개발', f'''
 <section class="marquee">
   <div class="wrap">
@@ -255,10 +254,11 @@ def build():
 <section class="proof">
   <div class="wrap">
     <div class="proof-grid">
-      <figure><img src="img/ins-inquiries.jpg" alt="보험 상담 문의 통합 조회 화면"><figcaption>보험 · 문의 통합 조회</figcaption></figure>
-      <figure><img src="img/ins-rules.jpg" alt="보험 문의 자동 배정 규칙 설정 화면"><figcaption>보험 · 자동 배정 규칙</figcaption></figure>
+      <figure><img src="img/ins-inquiries.jpg" {wh("ins-inquiries.jpg")} alt="보험 상담 문의 통합 조회 화면"><figcaption>보험 · 문의 통합 조회</figcaption></figure>
+      <figure><img src="img/ins-rules.jpg" {wh("ins-rules.jpg")} alt="보험 문의 자동 배정 규칙 설정 화면"><figcaption>보험 · 자동 배정 규칙</figcaption></figure>
     </div>
     <p class="proof-note">납품한 시스템의 실제 화면입니다. 시연용 데이터로 찍었고 고객사 로고는 가렸습니다.</p>
+    <ul class="regline" aria-label="등록 사항">{reg}</ul>
   </div>
 </section>
 <section class="intro">
@@ -267,30 +267,22 @@ def build():
     <div class="intro-side"><p>기획과 개발, 인계와 유지보수까지 직접 맡습니다. 운영 서버와 데이터는 처음부터 고객 명의 계정에 둡니다. 우리가 없어도 시스템은 고객의 것입니다.</p><a class="tlink" href="company.html">회사 소개</a></div>
   </div>
 </section>
-<section class="sec sec-tint">
+<section class="sec sec-cases">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">일하는 순서</p><h2>듣고, 정하고, 만들고, 넘깁니다</h2></div><a class="tlink" href="services.html#process">진행 방식 자세히</a></div>
-    <ol class="proc">{proc}</ol>
-  </div>
-</section>
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">납품 사례</p><h2>업종마다, 그 회사 방식대로</h2></div><a class="tlink" href="work/">사례 {len(CASES)}건 전체 보기</a></div>
+    <div class="sec-head"><h2>납품 사례</h2><a class="tlink" href="work/">사례 {len(CASES)}건 전체 보기</a></div>
     <ul class="crows">{crows}</ul>
   </div>
 </section>
 <section class="sec sec-tint">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">사업 영역</p><h2>이런 일을 만듭니다</h2></div><a class="tlink" href="services.html">서비스 자세히</a></div>
-    <ul class="svc-list">{svc}</ul>
+    <div class="sec-head"><h2>사업 영역</h2><a class="tlink" href="services.html">서비스 자세히</a></div>
+    <ul class="svc-grid">{svc}</ul>
   </div>
 </section>
-<section class="sec">
-  <div class="wrap reg">
-    <p class="eyebrow">등록 사항</p>
-    <h2>확인할 수 있는 정보</h2>
-    <p class="reg-note">코드보다의 등록 사항은 각 기관 사이트에서 직접 조회할 수 있습니다.</p>
-    <ul class="reg-list">{reg}</ul>
+<section class="sec sec-tight">
+  <div class="wrap">
+    <div class="sec-head"><h2>진행 순서</h2><a class="tlink" href="services.html#process">진행 방식 자세히</a></div>
+    <ol class="proc">{proc}</ol>
   </div>
 </section>
 {cta_band('')}''', '중소기업과 소상공인의 반복 업무를 맞춤 시스템으로 바꾸는 소프트웨어 개발사, 코드보다.')
@@ -321,7 +313,7 @@ def build():
 {sub_head('../', ('납품 사례', 'work/'), '납품 사례', f'{len(CASES)}개 업종, {len(CASES)}개 시스템. 고객사 이름은 계약상 밝히지 않고, 업종과 만든 방식은 그대로 공개합니다.')}
 <section class="sec"><div class="wrap">
   <div class="filters" role="group" aria-label="업종 필터">{filt}</div>
-  <div class="cgrid cgrid-all" id="cgrid">{allcards}<a class="ccard ccard-ask" href="../contact.html"><h3>우리 업무도 시스템이 될까요?</h3><p>지금 손으로 하는 일을 적어 보내 주시면, 시스템으로 바꿀 수 있는지부터 답해 드립니다.</p><p class="ccard-more">문의하기</p></a></div>
+  <div class="cgrid cgrid-all" id="cgrid">{allcards}<a class="ccard ccard-ask" href="../contact.html"><h2>우리 업무도 시스템이 될까요?</h2><p>지금 손으로 하는 일을 적어 보내 주시면, 시스템으로 바꿀 수 있는지부터 답해 드립니다.</p><p class="ccard-more">문의하기</p></a></div>
 </div></section>
 {cta_band('../')}''', '제조, 보험, 광고, 외식, 커머스 업종에 납품한 업무 시스템 사례.', 'work')
 
@@ -329,7 +321,7 @@ def build():
     for i, c in enumerate(CASES):
         nxt = CASES[(i + 1) % len(CASES)]
         facts = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in c['facts'])
-        shots = ''.join(f'<figure class="shot"><a href="../img/{f}" target="_blank" rel="noopener"><img src="../img/{f}" alt="{escape(cap)}" loading="lazy"></a><figcaption>{cap}</figcaption></figure>' for f, cap in c.get('shots', []))
+        shots = ''.join(f'<figure class="shot"><a href="../img/{f}" target="_blank" rel="noopener"><img src="../img/{f}" {wh(f)} alt="{escape(cap)}" loading="lazy"></a><figcaption>{cap}</figcaption></figure>' for f, cap in c.get('shots', []))
         if shots:
             h, note = (('납품한 프로그램의 결과 양식', '고객 자료 대신 시연용 값을 넣어, 프로그램이 만들어 내는 표를 같은 양식으로 출력했습니다.')
                        if c.get('shot_tag') else ('납품한 시스템의 실제 화면', c.get('shot_note', '고객 데이터가 아닌 시연용 데이터로 찍었고, 고객사를 알 수 있는 로고와 일부 이름은 가렸습니다.')))
