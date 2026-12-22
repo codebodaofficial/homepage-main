@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-54NRHB4RRF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-54NRHB4RRF");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="코드보다 프로젝트 문의: 카카오톡, 이메일, 문의 양식.">
+<meta property="og:title" content="문의 — CODEBODA">
+<meta property="og:description" content="코드보다 프로젝트 문의: 카카오톡, 이메일, 문의 양식.">
+<meta property="og:image" content="https://codeboda.com/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../favicon.png">
+<title>문의 — CODEBODA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="wordmark" href="index.html">CODEBODA</a>
+    <nav class="nav-links" aria-label="주요"><div class="nav-item"><a class="nav-top" href="services.html">서비스</a><div class="nav-sub"><a href="services.html#svc-1">맞춤 업무 시스템</a><a href="services.html#svc-2">문의·알림 자동화</a><a href="services.html#svc-3">반복 업무 자동화</a><a href="services.html#svc-4">AI 업무 도구</a><a href="services.html#process">진행 방식</a></div></div><div class="nav-item"><a class="nav-top" href="work/">납품 사례</a><div class="nav-sub"><a href="work/erp.html">제조 · 생산 예약과 공정 관리</a><a href="work/ins.html">보험 · 문의 분류와 설계사 배정</a><a href="work/ad.html">광고 · 광고 영상 소재 제작</a><a href="work/meat.html">외식 · 도매가 비교</a><a href="work/resale.html">커머스 · 매물 상태 점검</a></div></div><div class="nav-item"><a class="nav-top" href="company.html">회사</a><div class="nav-sub"><a href="company.html#about">회사 소개</a><a href="company.html#principles">일하는 원칙</a><a href="company.html#info">회사 정보</a></div></div></nav>
+    <a class="btn btn-ink btn-sm nav-cta" href="contact.html">문의하기</a>
+  </div>
+</header>
+<main id="main">
+
+<section class="sub-head"><div class="wrap">
+  <p class="crumb"><a href="index.html">홈</a><span aria-hidden="true">›</span><span>문의</span></p>
+  <h1>문의</h1>
+  <p class="sub-desc">어떤 업무를 바꾸고 싶은지만 적어 주셔도 됩니다. 초기 상담은 무료이고, 평일 기준 24시간 안에 회신드립니다.</p>
+</div></section>
+<section class="sec"><div class="wrap contact">
+  <div class="ways">
+    <a class="way" href="https://pf.kakao.com/_lxaxaTX/chat" target="_blank" rel="noopener" data-ev="kakao_chat_contact"><span>카카오톡 채널</span><b>코드보다 상담하기</b></a>
+    <a class="way" href="mailto:codeboda.official@gmail.com"><span>이메일</span><b>codeboda.official@gmail.com</b></a>
+    <div class="way"><span>상담 비용</span><b>무료</b></div>
+  </div>
+  <form class="form" id="contactForm" novalidate>
+    <div class="sent" id="formSuccess" role="status" aria-live="polite">
+      <h2>문의가 접수되었습니다</h2>
+      <p>평일 기준 24시간 안에 연락드리겠습니다.</p>
+      <button type="button" class="btn btn-line" id="fagain">추가 문의하기</button>
+    </div>
+    <div class="fg"><label for="fname">이름 또는 회사명<span class="req" aria-hidden="true">*</span></label><input type="text" id="fname" autocomplete="name" required></div>
+    <div class="fg"><label for="fcontact">연락처<span class="req" aria-hidden="true">*</span></label><input type="text" id="fcontact" placeholder="전화번호 또는 이메일" autocomplete="tel" required></div>
+    <div class="fg"><label for="fmsg">어떤 업무를 시스템으로 바꾸고 싶으신가요?</label><textarea id="fmsg" placeholder="예: 매주 두 사이트에서 가격을 확인해 엑셀에 옮기고 있어요."></textarea></div>
+    <p class="f-note">개인정보 수집·이용 안내 · 항목: 이름, 연락처 · 목적: 문의 회신 · 보관: 상담 종료 후 1년. 동의하지 않으시면 카카오톡 채널이나 이메일로 문의하실 수 있습니다.</p>
+    <p class="f-err" id="ferr" role="alert"></p>
+    <button type="submit" class="btn btn-ink" id="fsub">문의 보내기</button>
+  </form>
+</div></section>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="foot-word" href="index.html">CODEBODA</a>
+      <nav class="foot-links" aria-label="하단"><a href="services.html">서비스</a><a href="work/">납품 사례</a><a href="company.html">회사 소개</a><a href="contact.html">문의</a></nav>
+    </div>
+    <p class="foot-colo"><span>상호 코드보다</span><span>사업자등록번호 473-11-03249</span><span>이메일 <a href="mailto:codeboda.official@gmail.com">codeboda.official@gmail.com</a></span></p>
+    <p class="foot-copy">© 2026 CODEBODA</p>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
