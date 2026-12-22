@@ -1,0 +1,51 @@
+/* 사례 화면(mocks.py) 공용 양식: 다섯 화면이 같은 글꼴·색·간격을 쓴다 */
+.ui { --u-line: #e3e7ed; --u-soft: #f3f5f8; --u-ink: #0e1a2b; --u-mute: #6b7482;
+  background: #fff; color: var(--u-ink); border: 1px solid var(--u-line); border-radius: 12px; overflow: hidden;
+  font-size: 13px; line-height: 1.4; box-shadow: 0 24px 48px -28px rgb(14 26 43 / .45); text-align: left; width: 100%; }
+.ui *, .ui *::before { box-sizing: border-box; }
+.ui__top { display: flex; align-items: center; gap: 16px; height: 44px; padding: 0 16px; border-bottom: 1px solid var(--u-line); }
+.ui__top b { font-weight: 700; white-space: nowrap; }
+.ui__tabs { display: flex; gap: 4px; }
+.ui__tabs i { font-style: normal; padding: 4px 10px; border-radius: 6px; color: var(--u-mute); white-space: nowrap; }
+.ui__tabs i.on { background: var(--u-soft); color: var(--u-ink); font-weight: 600; }
+.ui__me { margin-left: auto; color: var(--u-mute); white-space: nowrap; }
+.ui__body { padding: 16px; display: grid; gap: 12px; }
+.ui__row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.ui__h { font-weight: 700; }
+.ui__muted { color: var(--u-mute); }
+.ui__legend { display: flex; gap: 6px; }
+.ui-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--u-soft); color: var(--u-mute); font-size: 11px; font-weight: 600; white-space: nowrap; }
+.ui-pill--ok { background: #e3efe7; color: #1f5f3a; }
+.ui-pill--now { background: #fdf0dc; color: #8a4b06; }
+.ui-pill--tag { background: #e8edf5; color: #13294b; }
+.ui-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ui-kpi { border: 1px solid var(--u-line); border-radius: 8px; padding: 10px 12px; }
+.ui-kpi span { display: block; color: var(--u-mute); font-size: 11px; }
+.ui-kpi b { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ui-t { width: 100%; border-collapse: collapse; }
+.ui-t th { text-align: left; color: var(--u-mute); font-weight: 500; font-size: 11px; padding: 6px 8px; background: var(--u-soft); white-space: nowrap; }
+.ui-t td { padding: 8px; border-bottom: 1px solid var(--u-line); white-space: nowrap; }
+.ui-t tr:last-child td { border-bottom: 0; }
+.ui-t .num { text-align: right; font-variant-numeric: tabular-nums; }
+.ui-t td b { color: #13294b; }
+.ui-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--u-line); border-left: 1px solid var(--u-line); }
+.ui-cal__h { padding: 6px; font-size: 11px; color: var(--u-mute); background: var(--u-soft); border-right: 1px solid var(--u-line); border-bottom: 1px solid var(--u-line); }
+.ui-cal__d { min-height: 46px; padding: 4px; border-right: 1px solid var(--u-line); border-bottom: 1px solid var(--u-line); display: flex; flex-direction: column; gap: 2px; }
+.ui-cal__d em { font-style: normal; font-size: 11px; color: var(--u-mute); }
+.ui-cal__d.is-today em { color: #fff; background: #13294b; border-radius: 999px; width: 18px; text-align: center; }
+.ui-ev { font-size: 11px; padding: 1px 4px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--u-soft); color: var(--u-mute); }
+.ui-ev--done { background: #e3efe7; color: #1f5f3a; }
+.ui-ev--now { background: #fdf0dc; color: #8a4b06; }
+.ui-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ui-steps li { display: flex; align-items: center; gap: 6px; padding: 8px; border-radius: 8px; background: var(--u-soft); color: var(--u-mute); white-space: nowrap; }
+.ui-steps span { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #fff; font-size: 11px; font-weight: 700; }
+.ui-steps .done { color: #1f5f3a; }
+.ui-steps .now { background: #13294b; color: #fff; font-weight: 600; }
+.ui-steps .now span { color: #13294b; }
+.ui-cuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ui-cut { border: 1px solid var(--u-line); border-radius: 8px; padding: 8px; display: grid; gap: 4px; justify-items: start; }
+.ui-cut span { color: var(--u-mute); font-size: 11px; }
+.ui-cut__img { width: 100%; aspect-ratio: 9 / 12; border-radius: 6px; }
+.ui-cut__img--1 { background: linear-gradient(160deg, #cfd9e8, #8ea3c2); }
+.ui-cut__img--2 { background: linear-gradient(160deg, #e9dccb, #c29a6b); }
+.ui-cut__img--3 { background: linear-gradient(160deg, #d6e4dc, #7fa392); }
