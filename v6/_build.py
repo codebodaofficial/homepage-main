@@ -185,6 +185,8 @@ def head_block(p, title, desc, extra_css=''):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website"><meta property="og:image" content="https://codeboda.com/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f7f9">
+<meta name="google-site-verification" content="omi_F4nuqi-W9N4Gdx_z_LG-tmtxHrszE_13VmxKZZg">
+<meta name="naver-site-verification" content="d433f50c0eb6d777f2a919a6c22adb0c7db0c3b9">
 <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-54NRHB4RRF"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","G-54NRHB4RRF");</script>

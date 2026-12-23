@@ -19,4 +19,9 @@ for rel in PAGES + FILES + sorted(imgs):
     shutil.copy2(SRC / rel, DST / rel)
 shutil.copytree(SRC / 'assets', DST / 'assets', dirs_exist_ok=True,
                 ignore=shutil.ignore_patterns('hero3d.js', '_demo', '*.md'))
-print(f'copied {len(PAGES)} pages, {len(imgs)} images')
+SITE = 'https://www.codeboda.com/'
+urls = ''.join(f'<url><loc>{SITE}{"" if p == "index.html" else p}</loc></url>' for p in PAGES if p != 'privacy.html')
+(DST / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                                 + urls + '</urlset>\n', encoding='utf-8')
+(DST / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n', encoding='utf-8')
+print(f'copied {len(PAGES)} pages, {len(imgs)} images, wrote sitemap.xml robots.txt')
